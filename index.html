@@ -1,8 +1,648 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Fantasy Badminton a déménagé</title>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0; url=https://fantasybadminton.fr/">
-<script>location.replace("https://fantasybadminton.fr/"+location.search+location.hash)</script>
-</head><body style="font-family:Arial,sans-serif;text-align:center;padding:40px;color:#0e2a4f">
-<p>Fantasy Badminton a déménagé : <a href="https://fantasybadminton.fr/">fantasybadminton.fr</a></p>
-</body></html>
+<title>Fantasy Badminton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#76aee3;--pale:#e7f0fa;--navy:#0e2a4f;--bg:#eef4fb;--fg:#0e2a4f;--mut:#4a5d76;--card:#ffffff;--bd:#0e2a4f;--line:#c9d9ea;--gain:#13804a;--loss:#c0392b;--hl:#dcebfa;--shadow:4px 4px 0 rgba(14,42,79,.14);
+ --SH:#2f6fb3;--SD:#c2417a;--DH:#12856f;--DD:#c9671a;--DX:#6b4fbb;--disp:"Archivo Black","Arial Black",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1a30;--fg:#e8f0fa;--mut:#a7b8cf;--card:#12284a;--bd:#76aee3;--line:#284670;--pale:#183259;--hl:#1d3d6b;--gain:#5fd28f;--loss:#ff8a7a;--shadow:4px 4px 0 rgba(0,0,0,.35);--SH:#7fb3ec;--SD:#f08cb7;--DH:#4fd1b5;--DD:#f2a25c;--DX:#b39cf2}}
+*{box-sizing:border-box}
+a{color:var(--navy);font-weight:600;text-underline-offset:3px}@media(prefers-color-scheme:dark){a{color:var(--sky)}}
+body{margin:0 auto;max-width:920px;padding:14px 14px 40px;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1.logo{margin:0 0 12px;padding:16px 18px 14px;background:var(--sky);border:2px solid var(--navy);border-radius:16px;box-shadow:var(--shadow);font:400 28px/1 var(--disp);text-transform:uppercase;letter-spacing:-.01em;color:var(--navy);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+h1.logo b{font-weight:400;background:var(--navy);color:#fff;padding:5px 10px 7px;transform:rotate(-2deg);display:inline-block}
+h1.logo small{margin-left:auto;font:700 11px/1 Inter,sans-serif;letter-spacing:.08em;background:#fff;color:var(--navy);border:2px solid var(--navy);padding:5px 10px;border-radius:999px}
+h2{font:400 18px/1.2 var(--disp);text-transform:uppercase;letter-spacing:.01em;margin:22px 0 10px;color:var(--fg)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 10px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.hdr{display:flex;align-items:center;gap:12px;margin-bottom:10px;position:relative}
+.burger{width:48px;height:48px;min-height:48px;flex:none;padding:0;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;position:relative}
+.burger i{display:block;width:22px;height:3px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(8px) rotate(45deg)}.burger[aria-expanded="true"] i:nth-child(2){opacity:0}.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.burger .badge{position:absolute;top:-7px;right:-7px;margin:0}
+.hdr .cur{font:400 21px/1.1 var(--disp);min-width:0;overflow-wrap:anywhere}
+.menu{position:absolute;top:56px;left:0;z-index:30;width:270px;max-width:calc(100vw - 20px);background:var(--card);border:2px solid var(--bd);border-radius:16px;box-shadow:0 10px 30px rgba(14,42,79,.25);padding:8px;display:flex;flex-direction:column;gap:2px}
+.menu button{display:flex;align-items:center;gap:8px;text-align:left;border:0;border-radius:10px;background:transparent;min-height:46px;padding:10px 14px;font-size:15px;width:100%;color:var(--fg)}
+.menu button.on,.menu button.on:hover:not(:disabled){background:var(--navy);color:#fff}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 4px;width:auto}
+.menu .who{font-size:12px;color:var(--mut);padding:4px 14px 8px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.burger i{transition:none}}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(14,42,79,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal>div{background:var(--card);color:var(--fg);border:2px solid var(--bd);border-radius:20px;box-shadow:0 6px 0 var(--bd);max-width:480px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:22px}
+.modal h2{margin:0 0 8px;font:400 24px/1.15 var(--disp)}.modal .note{background:var(--pale);border-radius:12px;padding:12px 14px;margin:10px 0;white-space:pre-line}
+.modal .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.modal .acts button{flex:1 1 140px;min-height:48px}
+.modal ul{margin:8px 0;padding-left:4px;list-style:none}.modal ul li{margin:6px 0;line-height:1.4}
+.modal .band{margin:-22px -22px 14px;padding:10px 22px;background:#f2994a;color:#3d1d00;font-weight:800;font-size:12px;letter-spacing:.12em;border-radius:18px 18px 0 0}
+.rules li.chg{background:#fff4da;color:#3d2a00;border-radius:10px;padding:8px 10px;margin:6px -10px}
+.newb{display:inline-block;background:#f2994a;color:#3d1d00;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 8px;margin-right:6px}
+button{font:600 14px/1.2 Inter,sans-serif;padding:9px 15px;min-height:40px;border:2px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;cursor:pointer;transition:background .15s,transform .1s}
+button:hover:not(:disabled){background:var(--pale)}button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button.on,button.on:hover:not(:disabled){background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(prefers-color-scheme:dark){button.on,button.on:hover:not(:disabled){background:var(--sky);color:#0a1a30;border-color:var(--sky)}}
+button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}button.pri:hover:not(:disabled){background:#1b4278}
+@media(prefers-color-scheme:dark){button.pri{background:var(--sky);color:#0a1a30;border-color:var(--sky)}button.pri:hover:not(:disabled){background:#9cc6ee}}
+button.danger{color:var(--loss);border-color:var(--loss);background:transparent}
+button:disabled{opacity:.4;cursor:default}
+input,select,textarea{font:inherit;background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:10px;padding:9px 11px;min-height:42px;max-width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--sky)}
+textarea{width:100%;min-height:120px}
+.search{width:100%;margin:4px 0 10px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px 16px;border-radius:14px;background:var(--navy);color:#fff;font-weight:600;border:2px solid var(--navy);box-shadow:var(--shadow)}
+@media(prefers-color-scheme:dark){.bar{border-color:var(--sky)}}
+.bar>span:first-child{font:400 16px/1.2 var(--disp);text-transform:uppercase}
+.bar .ic{background:rgba(255,255,255,.16);color:#fff;border-color:transparent;min-height:28px;padding:3px 9px}
+.pill{font-size:12px;font-weight:700;background:var(--sky);color:var(--navy);padding:3px 11px;border-radius:999px;margin-left:auto}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:12px 16px;margin:10px 0;overflow:hidden;box-shadow:var(--shadow)}
+.card.d{border-left:8px solid var(--dc)}.card.empty{border-style:dashed;border-color:var(--line);box-shadow:none;color:var(--mut);background:transparent}
+.card.empty.d{border-left:8px dashed var(--dc)}
+.dh{font:400 15px/1.2 var(--disp);text-transform:uppercase;padding:9px 14px;border-radius:12px;background:var(--dc);color:#fff;border:none;display:flex;justify-content:space-between;align-items:center}
+.dh .mut{color:rgba(255,255,255,.85);font:700 13px Inter,sans-serif}
+@media(prefers-color-scheme:dark){.dh{color:#0a1a30}.dh .mut{color:rgba(10,26,48,.8)}}
+.tl{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line);white-space:normal}.tl b{flex:none;min-width:34px;text-align:center;font-size:11px;letter-spacing:.04em;background:var(--dc);color:#fff;border-radius:999px;padding:2px 8px}
+.badge{display:inline-block;min-width:20px;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--loss);color:#fff;font-size:12px;font-weight:800}
+.bar .st{display:flex;flex-direction:column;line-height:1.15}.bar .st small{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--sky)}.bar .st b{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.d-SH{--dc:var(--SH)}.d-SD{--dc:var(--SD)}.d-DH{--dc:var(--DH)}.d-DD{--dc:var(--DD)}.d-DX{--dc:var(--DX)}
+nav button.dt{border-left-width:8px;border-left-color:var(--dc)}nav button.dt.on,nav button.dt.on:hover:not(:disabled){background:var(--dc);border-color:var(--dc);color:#fff}
+.sc{overflow-x:auto;background:var(--card);border:2px solid var(--bd);border-radius:14px;box-shadow:var(--shadow)}
+.card .sc,.warn .sc{border:none;box-shadow:none;border-radius:0}
+table{border-collapse:collapse;width:100%}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700;background:var(--pale)}
+tr:last-child td{border-bottom:none}tr.me td,tr.own td{background:var(--hl);font-weight:600}tr.click{cursor:pointer}tr.click:hover td{background:var(--pale)}
+.n{text-align:right;font-variant-numeric:tabular-nums}.mut{color:var(--mut)}.bad{color:var(--loss);font-weight:600}.okm{color:var(--gain);font-weight:700}
+.gain{color:var(--gain);font-weight:700}.loss{color:var(--loss);font-weight:700}
+.ct{margin-left:8px;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--pale);color:var(--mut);white-space:nowrap;letter-spacing:.02em}
+.prog{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:13px;margin-top:8px;clear:both}
+.warn{background:#fff4da;color:#5a3d00;border:2px solid #e0a100;border-radius:14px;padding:12px 16px;margin:10px 0}
+.info{background:var(--pale)}
+.ic{padding:3px 10px;min-height:30px;margin-left:8px;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{border-left-width:8px;border-left-color:var(--dc)}
+.r{float:right}.top{margin:0 0 6px;font-size:13px;text-align:right}
+.rules li{margin:6px 0}
+p.bad,p.okm{background:var(--card);border:2px solid currentColor;border-radius:12px;padding:10px 14px}
+nav.sub{margin:4px 0 12px}nav.sub button{min-height:34px;padding:6px 14px;font-size:13px}
+.code{font:400 30px/1 var(--disp);letter-spacing:.18em;background:var(--pale);border:2px dashed var(--bd);border-radius:12px;padding:12px 16px;display:inline-block;margin:6px 0 10px;user-select:all}
+.auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 4px}
+.auth-switch button{border-radius:14px;padding:14px 16px;min-height:76px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;box-shadow:var(--shadow)}
+.auth-switch button b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;opacity:.8}
+.auth-switch button span{font:400 17px/1.15 var(--disp);text-transform:uppercase}
+.wide{width:100%;min-height:48px;font-size:16px}.help{font-size:13px;margin:-4px 0 12px}
+@media(max-width:560px){table.pl th:nth-child(1),table.pl td:nth-child(1),table.pl th:nth-child(4),table.pl td:nth-child(4),table.lgt.lg th:nth-child(4),table.lgt.lg td:nth-child(4){display:none}
+ table.pl td,table.lgt td{white-space:normal}table.pl td:last-child{white-space:nowrap;text-align:right;padding-left:4px}table.pl .ct{display:table;margin:3px 0 0}th,td{padding:8px 9px}
+ .auth-switch button{padding:12px;min-height:70px}.auth-switch button span{font-size:15px}}
+@media(max-width:560px){body{padding:10px 10px 32px}h1.logo{font-size:22px;padding:12px 14px}h1.logo small{margin-left:0}.bar{gap:4px 14px;padding:10px 12px;font-size:14px}.pill{margin-left:0}
+ nav button{padding:8px 12px;font-size:13px}.r{float:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.card .r button.pri{width:auto}}
+/* accueil en cartes */
+body.onhome{overflow:hidden}
+.homew{position:fixed;inset:0;z-index:40;background:var(--bg)}
+.home{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
+.home::-webkit-scrollbar{display:none}
+.hc{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:var(--card);overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;--pad:max(18px,calc((100% - 760px)/2))}
+.harr{position:absolute;top:calc(50% - 23px);z-index:3;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;font-size:22px;line-height:1;display:none;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.harr.l{left:14px}.harr.r{right:14px}.harr:disabled{display:none!important}
+@media(min-width:701px){.harr{display:flex}}
+.hc>.hh{padding:calc(60px + env(safe-area-inset-top)) var(--pad) 18px}.hc>.hb{padding:16px var(--pad) calc(80px + env(safe-area-inset-bottom))}
+.itop{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) max(12px,calc((100% - 760px)/2)) 0}
+.iprog{flex:1;display:flex;gap:4px;background:rgba(255,255,255,.9);border-radius:999px;padding:0 12px}.iprog button{flex:1;min-width:0;height:28px;min-height:28px;padding:0;border:0;border-radius:0;background:transparent;display:flex;align-items:center}
+.iprog button:hover:not(:disabled),.iprog button.on{background:transparent}
+.iprog i{display:block;width:100%;height:4px;border-radius:2px;background:rgba(127,140,160,.38);overflow:hidden}.iprog b{display:block;height:100%;width:0;background:#0e2a4f;transition:width .25s}
+.iskip{flex:none;min-height:36px;padding:4px 14px;font-size:13px;border-radius:999px;background:#fff;color:#0e2a4f;border:2px solid #0e2a4f}.iskip:hover:not(:disabled){background:#e3effb}
+.hh{padding:14px 16px 12px;background:var(--pale);color:var(--fg)}.hh.sky{background:var(--sky);color:#0e2a4f}.hh.sky .mut{color:#0e2a4f}
+.hb{padding:12px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kick{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85;display:flex;justify-content:space-between;gap:8px}
+.big{font:400 40px/1.05 var(--disp);font-variant-numeric:tabular-nums}.big sup{font-size:.45em;vertical-align:top;position:relative;top:.25em}
+.mv{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--card)}
+.mv.up{color:var(--gain)}.mv.dn{color:var(--loss)}.mv.eq{color:var(--mut)}
+.hr{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;min-height:36px}.hr.me{background:var(--hl);font-weight:700}
+.hr .nm{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.25}.hr .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hr .rk{width:26px;flex:none;text-align:center;font-size:13px;font-weight:800;color:var(--mut)}
+.hr .mvs{width:32px;flex:none;text-align:right;font-size:12px;font-weight:800}
+.hr .dg{flex:none;min-width:30px;text-align:center;font-size:10px;font-weight:800;border-radius:6px;padding:2px 4px;background:var(--dc);color:#fff}
+.flag{width:18px;height:13px;flex:none;border-radius:2px;box-shadow:0 0 0 1px var(--line);object-fit:cover;vertical-align:-2px}
+.av{width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--navy)}
+@media(prefers-color-scheme:dark){.av{background:#2d5584}}
+.bx{background:var(--pale);border-radius:12px;padding:10px 12px;font-size:14px}.bx.ol{background:transparent;border:2px solid var(--line)}
+.hgo{margin-top:auto;padding-top:4px}
+.seg{display:flex;gap:4px;background:rgba(255,255,255,.45);border-radius:14px;padding:4px}.seg button{flex:1;border:0;border-radius:10px;min-height:40px;padding:6px;font-size:12px;white-space:nowrap;background:transparent;color:#0e2a4f}
+.seg button.on,.seg button.on:hover:not(:disabled){background:#0e2a4f;color:#fff}
+.chart{display:block;width:100%;height:auto;margin-top:6px}
+@media(prefers-reduced-motion:reduce){button{transition:none}.iprog b{transition:none}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head><body>
+<h1 class="logo"><span>Fantasy</span><b>Badminton</b><small>Saison 2027</small></h1><div id="app">Chargement…</div>
+<script>
+const SB_URL="https://dapemsfqyyacaeogaljr.supabase.co",SB_KEY="sb_publishable_7l1_rYlBpDbs1TeiIEPbNg_gyhKhblA";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const D=["SH","SD","DH","DD","DX"],DN={SH:"Simple messieurs",SD:"Simple dames",DH:"Double messieurs",DD:"Double dames",DX:"Double mixte"};
+/*PARSE*/
+const FR={"Thailand":"Thaïlande","France":"France","Denmark":"Danemark","Canada":"Canada","Chinese Taipei":"Taipei chinois","China":"Chine","Indonesia":"Indonésie","Japan":"Japon","India":"Inde","Singapore":"Singapour","Hong Kong China":"Hong Kong","Ireland":"Irlande","Malaysia":"Malaisie","Korea":"Corée du Sud","Belgium":"Belgique","Israel":"Israël","Croatia":"Croatie","Brazil":"Brésil","Finland":"Finlande","England":"Angleterre","USA":"États-Unis","Vietnam":"Vietnam","Azerbaijan":"Azerbaïdjan","Sri Lanka":"Sri Lanka","Italy":"Italie","Guatemala":"Guatemala","Poland":"Pologne","Germany":"Allemagne","El Salvador":"Salvador","Turkiye":"Turquie","Bulgaria":"Bulgarie","Scotland":"Écosse","Ukraine":"Ukraine","Czechia":"Tchéquie","Peru":"Pérou","Hungary":"Hongrie","United Arab Emirates":"Émirats arabes unis","Australia":"Australie","South Africa":"Afrique du Sud","Netherlands":"Pays-Bas","Spain":"Espagne","Switzerland":"Suisse","Philippines":"Philippines","Macau China":"Macao","Sweden":"Suède","Algeria":"Algérie","Serbia":"Serbie","Athlete Independent Neutral":"Athlète neutre"};
+const slug=n=>n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function parseBWF(txt,d){const L=txt.split(/\r?\n/).map(s=>s.trim()).filter(Boolean),dbl=d!=="SH"&&d!=="SD",out=[];let exp=1,cur=null,buf=[];
+ for(const l of L){if(cur===null){if(/^\d+$/.test(l)&&(exp<10?l==="0"+exp:l===String(exp))){cur=exp;buf=[]}else throw new Error("Rang attendu "+exp+", ligne trouvée : "+l);continue}
+  const m=l.match(/^(\d{1,2})\s+(\d[\d\s]*)$/);
+  if(m){const it=buf.filter(x=>!/^\d+$/.test(x)&&!/^[a-z0-9-]+$/.test(x));
+   if(it.length!==(dbl?3:2))throw new Error("Rang "+cur+" : format inattendu ("+it.join(" | ")+")");
+   const nm=s=>s.replace(/\s+/g," "),name=dbl?nm(it[0])+" / "+nm(it[1]):nm(it[0]),c=it[it.length-1];
+   out.push({id:d+"-"+slug(name),disc:d,name,country:FR[c]||c,points:+m[2].replace(/\s/g,"")});exp++;cur=null}else buf.push(l)}
+ if(out.length<50)throw new Error("Seulement "+out.length+" joueurs lus : le collage est incomplet.");
+ for(let i=1;i<out.length;i++)if(out[i].points>out[i-1].points)throw new Error("Points non décroissants au rang "+(i+1));
+ if(new Set(out.map(x=>x.id)).size!==out.length)throw new Error("Doublons détectés");return out}
+/*ENDPARSE*/
+// ---------- outils ----------
+const h=(t,a,...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a||{}))x.startsWith("on")?e[x]=v:e.setAttribute(x,v);k.flat(9).filter(c=>c!=null&&c!==false&&c!=="").forEach(c=>e.append(c));return e};
+const f=n=>Math.round(+n||0).toLocaleString("fr-FR"),app=document.getElementById("app");
+const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const fd=d=>new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const fdt=t=>new Date(t).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+let S={hidx:0,intro:true,recovery:false,th:[],thp:[],ttab:"bwf",ctab:"gen",wr:[],lr:[],join:"",joinShown:false,user:null,me:null,priv:null,pending:"",mail:null,mlog:null,set:null,P:{},rk:{},prof:{},ros:[],ord:[],lg:[],lm:[],inv:[],rank:[],tab:"eq",lid:null,disc:"SH",q:"",sell:"",msg:"",ok:"",busy:0,sig:"",mode:"up",hint:false,users:null,open:{}};
+const uid=()=>S.user.id,P=id=>S.P[id],tn=u=>(S.prof[u]||{}).team_name||"?";
+const rosOf=u=>S.ros.filter(r=>r.user_id===u),mine=()=>rosOf(uid());
+const valOf=u=>((S.prof[u]||{}).cash||0)+rosOf(u).reduce((s,r)=>s+(P(r.player_id)?P(r.player_id).points:0),0);
+const free=()=>S.me&&!S.me.locked_at,pct=()=>(S.set.tax*100).toLocaleString("fr-FR")+" %";
+const steps=()=>{const t=S.set.tax_steps;return t&&t.length?t.map(Number):Array(S.set.max_transfers||3).fill(+S.set.tax||0)};
+const pc=t=>(+(t*100).toFixed(2)).toLocaleString("fr-FR")+" %",rk=i=>i===0?"1er":(i+1)+"e";
+const stepsTxt=()=>steps().map((t,i)=>rk(i)+" : "+(t?pc(t):"sans taxe")).join(", ");
+const myLeagues=()=>S.lg.filter(l=>S.lm.some(m=>m.league_id===l.id&&m.user_id===uid()));
+const myInvs=()=>S.inv.filter(i=>i.user_id===uid()&&i.status==="pending");
+const rpc=async(n,a)=>{const{data,error}=await sb.rpc(n,a);if(error)throw error;return data};
+const act=fn=>async()=>{if(S.busy)return;S.busy=1;S.msg="";S.ok="";try{await fn()}catch(e){S.msg=e.message||String(e)}S.busy=0;await load(true)};
+const btn=(l,fn,o={})=>h("button",{class:o.pri?"pri":(o.cls||""),...(o.off?{disabled:""}:{}),onclick:act(fn)},l);
+const ask=t=>window.confirm(t);
+const ct=x=>x&&x.country?h("span",{class:"ct"},x.country):"";
+const medal=k=>h("td",{},["🥇","🥈","🥉"][k]||String(k+1));
+const dl=(a,b)=>{if(a==null||b==null)return h("span",{class:"mut"},"—");const d=a-b,pc=b?(d/b*100).toLocaleString("fr-FR",{maximumFractionDigits:1}):"0";return h("span",{class:d>0?"gain":d<0?"loss":"mut"},(d>0?"+":d<0?"−":"")+f(Math.abs(d))+" pts ("+(d>0?"+":"")+pc+" %)")};
+const ds=(a,b)=>{if(a==null||b==null)return h("span",{class:"mut"},"—");const d=a-b;return h("span",{class:d>0?"gain":d<0?"loss":"mut"},d?(d>0?"+":"−")+f(Math.abs(d)):"=")};
+const gp=n=>n==null?h("span",{class:"mut"},"—"):h("span",{class:n>0?"gain":n<0?"loss":"mut"},(n>0?"+":n<0?"−":"")+f(Math.abs(n))+" pts");
+const clearJoin=()=>{S.join="";try{localStorage.removeItem("fb-join")}catch(e){}};
+const shareLink=c=>location.origin+location.pathname+"?ligue="+c;
+async function copyLink(c){const l=shareLink(c);try{await navigator.clipboard.writeText(l);S.ok="Lien copié : collez-le dans un message à vos amis."}catch(e){prompt("Copiez ce lien et envoyez-le à vos amis :",l)}}
+const pn=id=>(P(id)||{name:"joueur retiré"}).name;
+function search(draw){return h("input",{class:"search",type:"search",placeholder:"🔍 Rechercher un nom ou un pays…",value:S.q,oninput:e=>{S.q=e.target.value;draw()}})}
+function discTabs(){return h("nav",{},...D.map(d=>h("button",{class:(S.disc===d?"on ":"")+"dt d-"+d,onclick:()=>{S.disc=d;render()}},DN[d])))}
+
+// ---------- chargement ----------
+async function load(force){
+ const s=(await sb.auth.getSession()).data.session;S.user=s?s.user:null;
+ if(!S.user){S.sig="";S.me=null;return render()}
+ const r=await Promise.all([sb.from("profiles").select("id,team_name,cash,locked_at,is_admin,email_recap,rules_seen"),sb.from("players").select("*"),sb.from("settings").select("*").eq("id",1).single(),
+  sb.from("rosters").select("*"),sb.from("orders").select("*").eq("user_id",S.user.id).order("created_at",{ascending:false}).limit(30),
+  sb.from("leagues").select("*").order("created_at"),sb.from("league_members").select("*"),sb.from("invitations").select("*"),sb.rpc("general_ranking"),sb.from("private_profiles").select("*").eq("id",S.user.id),sb.rpc("weekly_ranking"),sb.rpc("league_rankings")]);
+ const bad=r.find(x=>x.error);if(bad&&!S.msg)S.msg="Erreur de lecture : "+bad.error.message;
+ S.prof=Object.fromEntries((r[0].data||[]).map(p=>[p.id,p]));S.me=S.prof[S.user.id]||null;
+ S.P=Object.fromEntries((r[1].data||[]).map(p=>[p.id,p]));S.set=r[2].data||{season_start:"2027-01-05",budget:500000,tax:0,max_transfers:5,tax_steps:[0,.05,.1,.2,.5]};
+ S.ros=r[3].data||[];S.ord=r[4].data||[];S.lg=r[5].data||[];S.lm=r[6].data||[];S.inv=r[7].data||[];S.rank=r[8].data||[];S.priv=r[9].error?S.priv:((r[9].data||[])[0]||null);S.wr=r[10].data||[];S.lr=r[11].data||[];
+ {const pw=(S.wr[0]||{}).prev_week,q=await Promise.all([sb.from("team_history").select("week,value").eq("user_id",S.user.id).order("week",{ascending:false}).limit(6),
+   pw?sb.from("team_history").select("user_id,value,complete").eq("week",pw):Promise.resolve({data:[]})]);
+  S.th=(q[0].data||[]).slice().reverse();S.thp=q[1].data||[]}
+ if(S.me&&S.me.is_admin&&S.tab==="adm"){const m=await Promise.all([sb.rpc("admin_mail_status"),sb.rpc("admin_email_log"),sb.rpc("admin_contact_messages")]);S.mail=m[0].data||null;S.mlog=m[1].data||[];S.cmsg=m[2].data||[]}
+ S.rk={};for(const d of D)Object.values(S.P).filter(p=>p.disc===d&&!p.missing).sort((a,b)=>b.points-a.points).forEach((p,i)=>S.rk[p.id]=i+1);
+ if(S.lid&&!S.lg.some(l=>l.id===S.lid))S.lid=null;
+ const pv=Object.values(S.P),sig=JSON.stringify([S.th,S.thp,S.wr,S.lr,S.priv,S.mail,S.mlog,S.cmsg,S.prof,S.set,S.ros,S.ord,S.lg,S.lm,S.inv,S.rank,pv.length,pv.reduce((a,p)=>a+p.points+(p.missing?1e6:0),0),S.msg]);
+ if(force||sig!==S.sig){S.sig=sig;render()}}
+
+// ---------- connexion ----------
+const AF={nm:"",em:"",pw:"",fn:"",ln:""};
+const back=()=>location.origin+location.pathname;
+async function resend(e){const{error}=await sb.auth.resend({type:"signup",email:e,options:{emailRedirectTo:back()}});if(error)throw new Error(/rate|seconds/i.test(error.message)?"Patientez une minute avant de redemander l’e-mail.":error.message);S.ok="E-mail renvoyé à "+e+". Pensez à regarder dans les indésirables."}
+function vPending(){return h("div",{class:"card info"},h("h2",{},"📧 Confirmez votre adresse e-mail"),
+ h("p",{},"Un e-mail vient d’être envoyé à ",h("b",{},S.pending),". Cliquez sur le lien qu’il contient pour activer votre compte : vous serez connecté automatiquement."),
+ h("p",{class:"mut"},"Rien reçu après quelques minutes ? Regardez dans les courriers indésirables, puis redemandez l’e-mail."),
+ h("p",{},btn("Renvoyer l’e-mail",()=>resend(S.pending))," ",h("button",{onclick:()=>{S.pending="";S.mode="in";S.msg="";S.ok="";render()}},"J’ai confirmé : me connecter")))}
+function vForgot(){let em;const go=act(async()=>{const e=em.value.trim();if(!e)throw new Error("Indiquez l’adresse e-mail de votre compte.");
+  const{error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:back()});
+  if(error)throw new Error(/rate|seconds/i.test(error.message)?"Patientez une minute avant de redemander un lien.":error.message);
+  S.ok="C’est envoyé ! Si un compte existe pour "+e+", vous allez recevoir un e-mail avec un lien pour choisir un nouveau mot de passe. Pensez à regarder dans les indésirables."});
+ return h("div",{},h("div",{class:"card"},h("h2",{style:"margin-top:4px"},"Mot de passe oublié"),
+  h("p",{class:"mut"},"Indiquez l’adresse e-mail de votre compte : nous vous envoyons un lien pour choisir un nouveau mot de passe."),
+  h("p",{},em=h("input",{type:"email",placeholder:"Adresse e-mail",autocomplete:"email",style:"width:100%",value:AF.em,oninput:e=>{AF.em=e.target.value},onkeydown:e=>{if(e.key==="Enter")go()}})),
+  h("button",{class:"pri wide",onclick:go},"Recevoir le lien"),
+  h("p",{style:"margin:14px 0 0"},h("a",{href:"#",onclick:e=>{e.preventDefault();S.mode="in";S.msg="";S.ok="";render()}},"← Retour à la connexion"))))}
+function vNewPassword(){let a,b;const go=act(async()=>{if(a.value.length<6)throw new Error("Le mot de passe doit faire au moins 6 caractères.");if(a.value!==b.value)throw new Error("Les deux mots de passe ne sont pas identiques.");
+  const{error}=await sb.auth.updateUser({password:a.value});if(error)throw new Error(/different/i.test(error.message)?"Choisissez un mot de passe différent de l’ancien.":error.message);
+  S.recovery=false;S.ok="✅ Mot de passe enregistré. Vous êtes connecté."});
+ return h("div",{class:"card info"},h("h2",{style:"margin-top:4px"},"Choisissez un nouveau mot de passe"),
+  h("p",{},a=h("input",{type:"password",placeholder:"Nouveau mot de passe (6 caractères min.)",autocomplete:"new-password",style:"width:100%"})),
+  h("p",{},b=h("input",{type:"password",placeholder:"Confirmez le mot de passe",autocomplete:"new-password",style:"width:100%",onkeydown:e=>{if(e.key==="Enter")go()}})),
+  h("button",{class:"pri wide",onclick:go},"Enregistrer mon nouveau mot de passe"),
+  S.user&&!location.hash?h("p",{style:"margin:12px 0 0"},h("a",{href:"#",onclick:e=>{e.preventDefault();S.recovery=false;S.msg="";render()}},"Annuler")):"")}
+function vAuth(){if(S.mode==="reset")return vForgot();let em,pw,nm;const up=S.mode==="up",keep=k=>e=>{AF[k]=e.target.value};
+ const mode=m=>()=>{S.mode=m;S.msg="";S.ok="";S.hint=false;render()};
+ const go=act(async()=>{const e=em.value.trim(),p=pw.value;S.hint=false;
+  if(up){const t=nm.value.trim(),fn=AF.fn.trim(),ln=AF.ln.trim();if(!e||!p)throw new Error("Indiquez votre adresse e-mail et choisissez un mot de passe.");if(!!fn!==!!ln)throw new Error("Indiquez votre prénom et votre nom, ou laissez les deux vides.");if(t.length<2||t.length>30)throw new Error("Le pseudonyme doit faire entre 2 et 30 caractères.");
+   if(await rpc("team_name_taken",{p_name:t}))throw new Error("Ce pseudonyme est déjà pris : choisissez-en un autre.");
+   const{data,error}=await sb.auth.signUp({email:e,password:p,options:{data:fn?{team_name:t,first_name:fn,last_name:ln}:{team_name:t},emailRedirectTo:back()}});
+   if(error)throw new Error(/rate limit/i.test(error.message)?"Trop d’inscriptions en ce moment : réessayez dans quelques minutes.":/password/i.test(error.message)?"Mot de passe trop court (6 caractères minimum).":error.message);
+   if(!data.session){S.pending=e;AF.pw=""}}
+  else{const{error}=await sb.auth.signInWithPassword({email:e,password:p});
+   if(error&&/not confirmed/i.test(error.message)){S.pending=e;throw new Error("Votre adresse e-mail n’est pas encore confirmée.")}
+   if(error&&/Invalid login/i.test(error.message)){S.hint=true;throw new Error("Identifiant ou mot de passe incorrect.")}
+   if(error)throw error}});
+ return h("div",{},
+  h("div",{class:"auth-switch",role:"tablist","aria-label":"Créer un compte ou se connecter"},
+   h("button",{class:up?"on":"",role:"tab","aria-selected":String(up),onclick:mode("up")},h("b",{},"Nouveau ?"),h("span",{},"Créer mon compte")),
+   h("button",{class:up?"":"on",role:"tab","aria-selected":String(!up),onclick:mode("in")},h("b",{},"Déjà inscrit ?"),h("span",{},"Me connecter"))),
+  h("div",{class:"card"},h("h2",{style:"margin-top:4px"},up?"Créer mon compte":"Me connecter"),
+   up?h("p",{class:"mut"},"Première visite ? Créez votre compte ici : c’est gratuit et ça prend une minute."):h("p",{class:"mut"},"Pour les joueurs qui ont déjà créé leur compte et confirmé leur adresse e-mail. ",h("a",{href:"#",onclick:e=>{e.preventDefault();mode("up")()}},"Première visite ? Créez votre compte.")),
+   S.hint&&!up?h("div",{class:"warn"},h("b",{},"Vous n’avez peut-être pas encore de compte."),h("p",{style:"margin:6px 0 10px"},"Si c’est votre première visite, il faut d’abord le créer : votre adresse e-mail est déjà remplie. Si vous avez déjà un compte, vous avez peut-être oublié votre mot de passe."),
+    h("button",{class:"pri",onclick:()=>{S.mode="up";S.msg="";S.hint=false;AF.pw="";render()}},"Créer mon compte avec cette adresse")," ",
+    h("button",{onclick:()=>{S.mode="reset";S.msg="";S.hint=false;render()}},"J’ai oublié mon mot de passe")):"",
+   up?h("div",{},h("p",{style:"margin-bottom:4px"},nm=h("input",{placeholder:"Pseudonyme (ex. Les Volants)",maxlength:"30",style:"width:100%",value:AF.nm,oninput:keep("nm")})),
+    h("p",{class:"mut help"},"C’est le nom sous lequel les autres joueurs vous verront."),
+    h("p",{style:"display:flex;gap:8px;flex-wrap:wrap"},h("input",{placeholder:"Prénom (facultatif)",maxlength:"60",autocomplete:"given-name",style:"flex:1 1 160px",value:AF.fn,oninput:keep("fn")}),h("input",{placeholder:"Nom (facultatif)",maxlength:"60",autocomplete:"family-name",style:"flex:1 1 160px",value:AF.ln,oninput:keep("ln")})),
+    h("p",{class:"mut help"},"🙏 Facultatif : si vous les indiquez, nous citerons votre prénom et votre nom dans les crédits du jeu, pour remercier les testeurs. Ils ne sont jamais affichés aux autres joueurs dans le jeu, qui ne voient que votre pseudonyme.")):"",
+   h("p",{},em=h("input",{type:"email",placeholder:"Adresse e-mail",autocomplete:"email",style:"width:100%",value:AF.em,oninput:keep("em")})),
+   h("p",{},pw=h("input",{type:"password",placeholder:up?"Mot de passe (6 caractères min.)":"Votre mot de passe",autocomplete:up?"new-password":"current-password",style:"width:100%",value:AF.pw,oninput:keep("pw"),onkeydown:e=>{if(e.key==="Enter")go()}})),
+   up?h("p",{class:"mut help"},"Un e-mail de confirmation vous sera envoyé : votre compte sera actif une fois l’adresse confirmée."):"",
+   h("button",{class:"pri wide",onclick:go},up?"Créer mon compte":"Me connecter"),
+   up?"":h("p",{style:"margin:14px 0 0;text-align:center"},h("a",{href:"#",onclick:e=>{e.preventDefault();S.mode="reset";S.msg="";S.ok="";S.hint=false;render()}},"Mot de passe oublié ?"))),
+  h("p",{class:"mut"},"Composez une équipe de 10 joueurs de badminton réels, suivez leurs exploits et faites-la grimper au fil du classement mondial BWF."))}
+
+// ---------- mon équipe ----------
+function pcard(r){const p=P(r.player_id)||{name:r.player_id,points:0,disc:"SH"};
+ return h("div",{class:"card d d-"+p.disc},h("b",{},flag(p.country)," ",p.name),ct(p),
+  h("span",{class:"r"},h("b",{},f(p.points)+" pts"),free()&&!p.missing?btn("Revendre",()=>rpc("sell_player",{p_player:r.player_id}),{cls:"ic"}):""),
+  p.missing?h("div",{class:"bad"},"⚠️ Sorti du top 100 : points en attente de saisie par l’administrateur."):"",
+  h("div",{class:"prog"},h("span",{},"Semaine dernière : ",dl(p.points,p.prev_points)),h("span",{},"Depuis l’achat : ",dl(p.points,r.buy_points))))}
+function vEq(){const m=mine(),miss=10-m.length;
+ const info=free()?h("div",{class:"card info"},h("b",{},"🔓 Équipe libre. "),"Achetez et revendez sans taxe, au prix du jour. ",
+   miss?h("b",{},`Il vous manque ${miss} joueur${miss>1?"s":""}. `):"Votre équipe est complète. ",
+   `La saison commence le ${fd(S.set.season_start)}. Jusque-là, la valeur de votre équipe reste fixée à ${f(S.set.budget||500000)} : si vos joueurs montent ou baissent au classement BWF, c’est votre budget restant qui s’ajuste. Votre équipe sera verrouillée au premier mardi de validation à partir de cette date${miss?", une fois complète":""}. Ensuite, les changements passeront par des ordres de transfert.`)
+  :h("div",{class:"card info"},h("b",{},"🔒 Équipe verrouillée. "),"Pour changer un joueur, passez un ordre de transfert dans l’onglet « Marché ». Il sera validé le mardi suivant, au prix du jour.");
+ const over=S.me.cash<0?h("div",{class:"card",style:"border-color:var(--loss);background:#fdecea;color:#7a1d12"},h("b",{},"⚠️ Budget dépassé de "+f(-S.me.cash)+" pts. "),
+   "Vos joueurs ont pris de la valeur depuis que vous les avez achetés. Revendez un joueur (et rachetez-en un moins cher) pour revenir dans le budget : tant que vous dépassez, votre équipe ne peut pas être verrouillée au coup d’envoi."):"";
+ return h("div",{},over,info,...D.map(d=>{const rs=m.filter(r=>P(r.player_id)&&P(r.player_id).disc===d);
+  return h("div",{},h("h2",{class:"dh d-"+d},DN[d]+" ",h("span",{class:"mut"},rs.length+"/2")),...rs.map(pcard),
+   ...Array.from({length:Math.max(0,2-rs.length)},()=>h("div",{class:"card d empty d-"+d},"Place libre",free()?h("button",{class:"pri r",onclick:()=>{S.tab="mar";S.disc=d;S.q="";S.msg="";S.ok="";render()}},"Choisir un joueur"):"")))}),
+  h("div",{class:"card",style:"margin-top:28px"},h("b",{},"Mon compte"),
+   h("p",{},S.user.email,btn("Changer mon mot de passe",()=>{S.recovery=true;window.scrollTo(0,0)},{cls:"ic"})),
+   h("p",{},"Prénom et nom pour les crédits des testeurs : ",S.priv?h("b",{},S.priv.first_name+" "+S.priv.last_name):h("span",{class:"mut"},"non renseignés"),
+    btn(S.priv?"Modifier":"Ajouter",async()=>{const a=prompt("Prénom (laissez vide pour ne pas apparaître dans les crédits)",S.priv?S.priv.first_name:"");if(a===null)return;const b=a.trim()?prompt("Nom",S.priv?S.priv.last_name:""):"";if(b===null)return;await rpc("set_my_names",{p_first:a,p_last:b});S.ok=a.trim()?"Merci ! Vous apparaîtrez dans les crédits des testeurs.":"C’est noté : vous n’apparaîtrez pas dans les crédits."},{cls:"ic"})),
+   h("p",{class:"mut"},"Facultatif. Ils servent uniquement à vous citer dans les crédits du jeu, et ne sont jamais affichés aux autres joueurs dans le jeu."),
+   h("p",{},h("label",{style:"display:flex;gap:10px;align-items:center;cursor:pointer"},h("input",{type:"checkbox",style:"width:22px;height:22px;min-height:0",...(S.me.email_recap!==false?{checked:""}:{}),onchange:e=>act(async()=>{await rpc("set_email_recap",{p_on:e.target.checked});S.ok=e.target.checked?"Vous recevrez le récap chaque semaine.":"C’est noté : plus de récap par e-mail."})()}),"Recevoir le récap par e-mail après chaque mise à jour du classement")),h("p",{class:"mut"},"Supprimer votre compte efface définitivement votre équipe, vos ordres, votre place dans les ligues et la ligue que vous avez créée."),
+   btn("Supprimer mon compte",async()=>{const owned=S.lg.find(l=>l.owner_id===uid());
+    if(!ask(`Supprimer définitivement votre compte « ${S.me.team_name} » ?`+(owned?`\n\nVotre ligue « ${owned.name} » sera supprimée aussi, pour tous ses membres.`:"")))return;
+    const t=prompt("Pour confirmer, tapez SUPPRIMER");if((t||"").trim().toUpperCase()!=="SUPPRIMER")throw new Error("Suppression annulée.");
+    await rpc("delete_my_account");await sb.auth.signOut();S={...S,user:null,me:null,tab:"eq",lid:null,users:null,mode:"in"};S.ok="Votre compte a été supprimé."},{cls:"danger"})))}
+
+// ---------- marché ----------
+function vMar(){return free()?vBuy():vOrders()}
+function plist(list,filter,action){const draw=()=>{const q=norm(S.q);
+  const ps=Object.values(S.P).filter(p=>filter(p)&&!p.missing&&(!q||norm(p.name+" "+(p.country||"")).includes(q))).sort((a,b)=>b.points-a.points);
+  list.replaceChildren(ps.length?h("table",{class:"pl"},h("tr",{},h("th",{},"Rang"),h("th",{},"Joueur"),h("th",{class:"n"},"Points"),h("th",{class:"n"},"Semaine"),h("th",{})),
+   ...ps.map(p=>{const a=action(p);return h("tr",{class:a.own?"own":""},h("td",{class:"mut"},String(S.rk[p.id]||"")),h("td",{},flag(p.country)," ",p.name,ct(p)),h("td",{class:"n"},f(p.points)),h("td",{class:"n"},ds(p.points,p.prev_points)),h("td",{},a.el))})):h("p",{class:"mut"},"Aucun joueur ne correspond."))};
+ draw();return draw}
+function vBuy(){const own=new Set(mine().map(r=>r.player_id)),nd=mine().filter(r=>P(r.player_id)&&P(r.player_id).disc===S.disc).length,list=h("div",{class:"sc"});
+ const draw=plist(list,p=>p.disc===S.disc,p=>own.has(p.id)?{own:1,el:h("span",{class:"gain"},"✓ Dans votre équipe")}:{el:btn("Acheter",async()=>{await rpc("buy_player",{p_player:p.id});S.ok=`${p.name} rejoint votre équipe.`},{pri:1,off:nd>=2||mine().length>=10||p.points>S.me.cash})});
+ return h("div",{},h("p",{class:"mut"},`Budget restant : ${f(S.me.cash)}. `,nd>=2?"Vous avez déjà 2 joueurs dans cette discipline : revendez-en un depuis « Mon équipe » pour en changer.":`Il vous reste ${2-nd} place${2-nd>1?"s":""} dans cette discipline.`),discTabs(),search(draw),list)}
+function vOrders(){const m=mine().filter(r=>P(r.player_id)).sort((x,y)=>D.indexOf(P(x.player_id).disc)-D.indexOf(P(y.player_id).disc)||P(y.player_id).points-P(x.player_id).points);if(!m.some(r=>r.player_id===S.sell))S.sell="";
+ const s=S.sell?P(S.sell):null,own=new Set(m.map(r=>r.player_id));let step2="";
+ const pend=S.ord.filter(o=>o.status==="pending").sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)),st=steps();
+ if(s){const k=pend.length,tx=k<st.length?st[k]:null,net=Math.round(s.points*(1-(tx??st[st.length-1]))),list=h("div",{class:"sc"});
+  const draw=plist(list,p=>p.disc===s.disc,p=>own.has(p.id)?{own:1,el:h("span",{class:"mut"},"Dans votre équipe")}:
+   {el:btn("Échanger",async()=>{await rpc("place_order",{p_sell:s.id,p_buy:p.id});S.ok=`Ordre enregistré : ${s.name} → ${p.name}. Il sera traité mardi.`;S.sell=""},{pri:1})});
+  step2=h("div",{class:"card"},h("b",{},"2. Joueur à acheter en "+DN[s.disc]),
+   tx==null?h("p",{class:"bad"},`Vous avez déjà ${k} ordres en attente : au-delà de ${st.length} transferts validés le même mardi, les suivants sont refusés.`):
+   h("p",{class:"mut"},`Ce serait votre ${rk(k)} transfert de la semaine : ${tx?"taxe de "+pc(tx):"sans taxe"} sur la vente. Aujourd’hui, la vente de ${s.name} rapporterait donc ${f(net)}, et vous pourriez acheter un joueur jusqu’à ${f(net+S.me.cash)} points. Le prix définitif sera celui du mardi.`),search(draw),list)}
+ return h("div",{},h("p",{class:"mut"},`Les ordres sont validés le mardi, après la mise à jour du classement, au prix du jour, dans l’ordre où vous les avez passés. ${st.length} transferts au maximum par mardi, avec une taxe progressive sur la vente : ${stepsTxt()}.`),
+  h("div",{class:"card"},h("b",{},"1. Joueur à vendre"),h("div",{class:"chips"},...m.map(r=>{const p=P(r.player_id);return h("button",{class:(S.sell===p.id?"on ":"")+"chip d-"+p.disc,onclick:()=>{S.sell=S.sell===p.id?"":p.id;S.q="";S.msg="";S.ok="";render()}},flag(p.country)," ",p.name+" · "+f(p.points))}))),
+  step2,h("h2",{},"Mes ordres"),
+  ...(S.ord.length?S.ord.map(o=>h("div",{class:"card"},`${pn(o.sell_player_id)} → ${pn(o.buy_player_id)} · `,
+    o.status==="pending"?h("span",{},"⏳ en attente",(()=>{const i=pend.indexOf(o);return h("span",{class:"mut"}," · "+(i<st.length?rk(i)+" transfert, "+(st[i]?"taxe "+pc(st[i]):"sans taxe"):"au-delà de la limite"))})(),btn("Annuler",()=>rpc("cancel_order",{p_order:o.id}),{cls:"ic"})):o.status==="ok"?h("span",{class:"gain"},"✅ validé"):h("span",{class:"loss"},"❌ refusé"+(o.reason?" ("+o.reason+")":"")),
+    h("span",{class:"mut r"},fdt(o.created_at)))):[h("p",{class:"mut"},"Aucun ordre pour l’instant.")]))}
+
+// ---------- classement général ----------
+function leagueRanking(l){const mem=S.lm.filter(m=>m.league_id===l.id),open=l.status==="open",wk=Object.fromEntries(S.wr.map(r=>[r.user_id,+r.gain]));
+ const late=m=>l.started_at&&new Date(m.joined_at)-new Date(l.started_at)>60000;
+ const name=(u,o,m)=>h("td",{},(o?"▾ ":"▸ ")+tn(u),u===uid()?" (vous)":"",m&&late(m)?h("span",{class:"ct"},"depuis le "+new Date(m.joined_at).toLocaleDateString("fr-FR")):"");
+ const sinceStart=open?h("div",{},h("p",{class:"mut"},"La ligue n’est pas encore lancée : voici la valeur actuelle des équipes."),
+   h("div",{class:"sc"},h("table",{},h("tr",{},h("th",{},"#"),h("th",{},"Équipe"),h("th",{class:"n"},"Valeur")),
+    ...mem.map(m=>({m,v:valOf(m.user_id)})).sort((a,b)=>b.v-a.v).flatMap((r,k)=>expRow(r.m.user_id,o=>[medal(k),name(r.m.user_id,o),h("td",{class:"n"},rosOf(r.m.user_id).length===10?f(r.v):h("span",{class:"mut"},"équipe "+rosOf(r.m.user_id).length+"/10"))],3)))))
+  :h("div",{},h("p",{class:"mut"},"Classement à la valeur des équipes. En mention : la progression de chacun depuis son arrivée dans la ligue (depuis le lancement pour les premiers membres)."),
+   h("div",{class:"sc"},h("table",{class:"lgt lg"},h("tr",{},h("th",{},"#"),h("th",{},"Équipe"),h("th",{class:"n"},"Valeur"),h("th",{class:"n"},"Au départ"),h("th",{class:"n"},"Progression")),
+    ...mem.map(m=>{const v=valOf(m.user_id),st=+m.start_value||0;return{m,v,st,g:v-st}}).sort((a,b)=>b.v-a.v).flatMap((r,k)=>expRow(r.m.user_id,o=>[medal(k),name(r.m.user_id,o,r.m),h("td",{class:"n"},h("b",{},f(r.v))),h("td",{class:"n"},f(r.st)),h("td",{class:"n"},dl(r.v,r.st))],5)))));
+ const wrows=mem.filter(m=>wk[m.user_id]!=null).map(m=>({m,g:wk[m.user_id]})).sort((a,b)=>b.g-a.g);
+ const week=h("div",{},h("h2",{},"Cette semaine"),wrows.length?h("div",{class:"sc"},h("table",{},h("tr",{},h("th",{},"#"),h("th",{},"Équipe"),h("th",{class:"n"},"Progression de la semaine")),
+   ...wrows.flatMap((r,k)=>expRow(r.m.user_id,o=>[medal(k),name(r.m.user_id,o),h("td",{class:"n"},gp(r.g))],3)))):h("p",{class:"mut"},"Le classement de la semaine apparaîtra après la deuxième mise à jour du mardi."));
+ return h("div",{},h("h2",{},open?"Classement":"Depuis le départ"),sinceStart,week)}
+function vCla(){const ml=myLeagues(),tabs=[["gen","Général"],["sem","Semaine"],["lig","Interligues"],...ml.map(l=>["L:"+l.id,l.name])];
+ if(S.ctab.startsWith("L:")&&!ml.some(l=>"L:"+l.id===S.ctab))S.ctab="gen";
+ const nav=h("nav",{class:"sub","aria-label":"Type de classement"},...tabs.map(([k,l])=>h("button",{class:S.ctab===k?"on":"",onclick:()=>{S.ctab=k;render()}},l)));
+ if(S.ctab.startsWith("L:")){const l=ml.find(x=>"L:"+x.id===S.ctab);return h("div",{},nav,h("p",{class:"mut"},"Votre ligue « "+l.name+" ». Touchez une équipe pour voir ses joueurs. ",h("a",{href:"#",onclick:e=>{e.preventDefault();S.tab="lig";S.lid=l.id;render()}},"Ouvrir la page de la ligue")),leagueRanking(l))}
+ return h("div",{},nav,({gen:vGen,sem:vSem,lig:vInter}[S.ctab]||vGen)())}
+function expRow(u,cells,cols){const o=S.open[u];return[h("tr",{class:"click"+(u===uid()?" me":""),onclick:()=>{S.open[u]=!o;render()}},...cells(o)),o?h("tr",{},h("td",{colspan:String(cols)},teamList(u))):null]}
+function vGen(){const b=S.set.budget,me=S.rank.some(r=>r.user_id===uid());
+ return h("div",{},h("p",{class:"mut"},`Toutes les équipes complètes, classées par valeur totale (joueurs + budget restant). Tout le monde part de ${f(b)}. Touchez une équipe pour voir ses joueurs.`),
+  S.rank.length?h("div",{class:"sc"},h("table",{class:"lgt"},h("tr",{},h("th",{},"#"),h("th",{},"Équipe"),h("th",{class:"n"},"Valeur"),h("th",{class:"n"},"Progression")),
+   ...S.rank.flatMap((r,k)=>expRow(r.user_id,o=>[medal(k),h("td",{},(o?"▾ ":"▸ ")+r.team_name,r.user_id===uid()?" (vous)":""),h("td",{class:"n"},f(r.value)),h("td",{class:"n"},dl(+r.value,b))],4)))):h("p",{class:"mut"},"Aucune équipe complète pour l’instant."),
+  me?"":h("p",{class:"mut"},"Votre équipe apparaîtra ici quand elle sera complète."))}
+function vSem(){if(!S.wr.length)return h("div",{class:"card info"},h("b",{},"Le classement de la semaine arrive bientôt."),h("p",{style:"margin:6px 0 0"},"Il compare la valeur des équipes d’une mise à jour du mardi à la suivante : il apparaîtra après la deuxième mise à jour de la saison."));
+ const w=S.wr[0],lw=S.lr.filter(l=>l.week_gain!=null).sort((a,b)=>b.week_gain-a.week_gain);
+ return h("div",{},h("p",{class:"mut"},`Semaine du ${fd(w.week)}, par rapport au ${new Date(w.prev_week+"T12:00").toLocaleDateString("fr-FR")}. Ici, gagnent ceux qui ont le plus progressé en points cette semaine.`),
+  h("h2",{},"Joueurs"),h("div",{class:"sc"},h("table",{},h("tr",{},h("th",{},"#"),h("th",{},"Équipe"),h("th",{class:"n"},"Cette semaine")),
+   ...S.wr.flatMap((r,k)=>expRow(r.user_id,o=>[medal(k),h("td",{},(o?"▾ ":"▸ ")+r.team_name,r.user_id===uid()?" (vous)":""),h("td",{class:"n"},gp(+r.gain))],3)))),
+  h("h2",{},"Ligues"),lw.length?h("div",{class:"sc"},h("table",{},h("tr",{},h("th",{},"#"),h("th",{},"Ligue"),h("th",{class:"n"},"Progression moyenne")),
+   ...lw.map((l,k)=>h("tr",{class:l.mine?"me":""},medal(k),h("td",{},l.name,h("span",{class:"ct"},l.members+" équipes")),h("td",{class:"n"},gp(+l.week_gain)))))):h("p",{class:"mut"},"Aucune ligue d’au moins 2 équipes complètes pour l’instant."))}
+function vInter(){return h("div",{},h("p",{class:"mut"},"Les ligues classées par valeur moyenne de leurs équipes complètes. Seules les ligues d’au moins 2 équipes complètes y figurent. Vos ligues sont surlignées."),
+ S.lr.length?h("div",{class:"sc"},h("table",{class:"lgt"},h("tr",{},h("th",{},"#"),h("th",{},"Ligue"),h("th",{class:"n"},"Équipes"),h("th",{class:"n"},"Valeur moyenne")),
+  ...S.lr.map((l,k)=>h("tr",{class:l.mine?"me":""},medal(k),h("td",{},l.name,l.status==="open"?h("span",{class:"ct"},"en préparation"):""),h("td",{class:"n"},String(l.members)),h("td",{class:"n"},f(l.avg_value)))))):h("p",{class:"mut"},"Aucune ligue d’au moins 2 équipes complètes pour l’instant."))}
+
+// ---------- ligues ----------
+function vLigs(){if(S.lid){const l=S.lg.find(x=>x.id===S.lid);if(l)return vLeague(l)}
+ const inv=myInvs(),ml=myLeagues(),owned=S.lg.some(l=>l.owner_id===uid());let nm;
+ return h("div",{},
+  S.join?h("div",{class:"card info"},h("b",{},"Vous avez reçu un code de ligue : "),h("span",{class:"code",style:"font-size:20px;padding:6px 10px;margin:0 6px"},S.join),
+   h("p",{style:"margin:8px 0 0"},btn("Rejoindre cette ligue",async()=>{const c=S.join;clearJoin();const n=await rpc("join_league_by_code",{p_code:c});S.ok=`Vous avez rejoint « ${n} ».`},{pri:1})," ",h("button",{onclick:()=>{clearJoin();render()}},"Ignorer"))):"",
+  inv.length?h("div",{},h("h2",{},"📩 Invitations reçues"),...inv.map(i=>{const l=S.lg.find(x=>x.id===i.league_id)||{name:"?"};
+   return h("div",{class:"card"},h("b",{},l.name)," ",h("span",{class:"mut"},"invitation de "+tn(l.owner_id)),
+    h("span",{class:"r"},btn("Accepter",async()=>{await rpc("answer_invitation",{p_inv:i.id,p_accept:true});S.ok=`Vous avez rejoint « ${l.name} ».`},{pri:1})," ",btn("Refuser",()=>rpc("answer_invitation",{p_inv:i.id,p_accept:false}))))})):"",
+  h("h2",{},`Mes ligues (${ml.length}/3)`),
+  ...(ml.length?ml.map(l=>{const n=S.lm.filter(m=>m.league_id===l.id).length;
+   return h("div",{class:"card"},h("b",{},l.name)," ",h("span",{class:"mut"},(l.status==="open"?"en préparation":"lancée")+` · ${n} membre${n>1?"s":""} · créée par ${l.owner_id===uid()?"vous":tn(l.owner_id)}`),
+    h("button",{class:"pri r",onclick:()=>{S.lid=l.id;S.msg="";S.ok="";render()}},"Ouvrir"))}):[h("p",{class:"mut"},"Vous n’êtes dans aucune ligue. Créez la vôtre, ou attendez qu’un ami vous invite.")]),
+  h("div",{class:"card"},h("b",{},"Rejoindre une ligue avec un code"),h("p",{class:"mut"},"Un ami vous a donné le code de sa ligue (6 caractères) ? Saisissez-le ici."),
+   h("p",{},(()=>{const c=h("input",{placeholder:"Code (ex. K7PQ2M)",maxlength:"12",style:"text-transform:uppercase;width:180px"});return [c," ",btn("Rejoindre",async()=>{const n=await rpc("join_league_by_code",{p_code:c.value});S.ok=`Vous avez rejoint « ${n} ».`},{pri:1,off:ml.length>=3})]})())),
+  owned?"":h("div",{class:"card"},h("b",{},"Créer ma ligue"),h("p",{class:"mut"},"Vous pouvez créer une seule ligue et faire partie de 3 ligues au maximum. Vous y invitez vos amis (avec un code ou par leur pseudonyme), puis vous la lancez quand tout le monde est prêt. 300 membres au maximum."),
+   h("p",{},nm=h("input",{placeholder:"Nom de la ligue",maxlength:"40"})," ",btn("Créer",async()=>{S.lid=await rpc("create_league",{p_name:nm.value})},{pri:1,off:ml.length>=3}))))}
+function teamList(u){const rs=rosOf(u);if(!rs.length)return h("span",{class:"mut"},"Équipe vide");
+ return h("div",{},...D.map(d=>{const x=rs.filter(r=>P(r.player_id)&&P(r.player_id).disc===d);return x.length?h("div",{class:"tl d-"+d},h("b",{},d),h("span",{},x.map((r,i)=>[i?" · ":"",flag(P(r.player_id).country)," ",P(r.player_id).name+" ("+f(P(r.player_id).points)+")"]))):""}),
+  h("div",{class:"mut",style:"margin-top:4px"},"Budget restant : "+f((S.prof[u]||{}).cash)))}
+function vLeague(l){const own=l.owner_id===uid(),mem=S.lm.filter(m=>m.league_id===l.id),open=l.status==="open";
+ const codeCard=()=>h("div",{class:"card"},h("b",{},"Code de la ligue"),h("p",{class:"mut",style:"margin:4px 0 0"},"Donnez ce code ou ce lien à vos amis : ils rejoignent la ligue en un clic, même s’ils doivent d’abord créer leur compte. Une fois la ligue lancée, il leur faut une équipe complète."),
+    h("div",{class:"code"},l.code||"—"),h("p",{style:"margin:0"},btn("Copier le lien d’invitation",()=>copyLink(l.code),{pri:1}),own?btn("Changer le code",async()=>{if(!ask("Changer le code ? L’ancien ne marchera plus."))return;const c=await rpc("regenerate_league_code",{p_league:l.id});S.ok="Nouveau code : "+c},{cls:"ic"}):""));
+ const inviteCard=()=>{let who;const invs=S.inv.filter(i=>i.league_id===l.id);return own?h("div",{class:"card"},h("b",{},"Ou inviter quelqu’un directement"),h("p",{class:"mut"},"Saisissez son adresse e-mail ou son pseudonyme exact. La personne doit déjà avoir un compte : l’invitation apparaîtra dans son onglet « Ligues »."),
+    h("p",{},who=h("input",{placeholder:"E-mail ou pseudonyme"})," ",btn("Inviter",async()=>{const n=await rpc("invite_to_league",{p_league:l.id,p_who:who.value});S.ok=`Invitation envoyée à ${n}.`},{pri:1})),
+    ...invs.map(i=>h("p",{},tn(i.user_id)+" : ",i.status==="pending"?"⏳ invitation en attente":h("span",{class:"loss"},"a refusé"),btn("Annuler",()=>rpc("cancel_invitation",{p_inv:i.id}),{cls:"ic"})))):""};
+ const head=h("div",{},h("button",{onclick:()=>{S.lid=null;S.msg="";S.ok="";render()}},"← Mes ligues"),h("h2",{style:"font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"},l.name,own?h("button",{class:"ic",title:"Renommer la ligue","aria-label":"Renommer la ligue",onclick:act(async()=>{const v=prompt("Nouveau nom de la ligue (2 à 40 caractères)",l.name);if(v==null||!v.trim()||v.trim()===l.name)return;const n=await rpc("rename_league",{p_league:l.id,p_name:v});S.ok=`La ligue s’appelle maintenant « ${n} ».`})},"✏️"):""),
+  h("p",{class:"mut"},(open?"En préparation":"Lancée le "+fdt(l.started_at))+" · créée par "+(own?"vous":tn(l.owner_id))));
+ let body;
+ if(open){
+  body=h("div",{},
+   codeCard(),
+   h("h2",{},`Membres (${mem.length} / 300)`),
+   ...mem.map(m=>{const n=rosOf(m.user_id).length;return h("div",{class:"card"},tn(m.user_id),m.user_id===l.owner_id?" 👑":"",m.user_id===uid()?" (vous)":"",
+    h("span",{class:"r"},h("span",{class:n===10?"gain":"mut"},n===10?"✅ équipe complète":`⏳ équipe ${n}/10`),
+     own&&m.user_id!==uid()?btn("Retirer",()=>ask(`Retirer ${tn(m.user_id)} de la ligue ?`)&&rpc("remove_member",{p_league:l.id,p_user:m.user_id}),{cls:"ic"}):""))}),
+   inviteCard(),
+   own?h("div",{class:"card"},h("b",{},"Lancer la ligue"),h("p",{class:"mut"},"Le classement de la ligue se fait à la valeur des équipes. Au lancement, on note la valeur de chacun pour afficher aussi sa progression, en mention. Il faut au moins 2 membres, tous avec une équipe complète. Ensuite, la ligue reste ouverte : la progression des nouveaux membres est comptée depuis leur arrivée."),
+    btn("Lancer la ligue",()=>ask("Lancer la ligue maintenant ? Plus personne ne pourra la rejoindre.")&&rpc("start_league",{p_league:l.id}),{pri:1,off:mem.length<2}))
+   :h("p",{class:"mut"},"Le créateur lancera la ligue quand tout le monde sera prêt."))}
+ else{body=h("div",{},leagueRanking(l),
+   h("h2",{},"Faire venir d’autres joueurs"),codeCard(),inviteCard())}
+ return h("div",{},head,body,h("p",{style:"margin-top:22px"},own?btn("Supprimer la ligue",async()=>{if(ask(`Supprimer définitivement la ligue « ${l.name} » ?`)){await rpc("delete_league",{p_league:l.id});S.lid=null}},{cls:"danger"})
+  :btn("Quitter la ligue",async()=>{if(ask(`Quitter la ligue « ${l.name} » ?`)){await rpc("leave_league",{p_league:l.id});S.lid=null}},{cls:"danger"})))}
+
+// ---------- règles ----------
+const RULES=[
+ ["equipe","Composition de l’équipe et budget",()=>`Vous avez une seule équipe : 10 joueurs ou paires réels, 2 dans chacune des 5 disciplines, achetés avec un budget de ${f(S.set.budget)}.`],
+ ["valeur","Valeur d’un joueur",()=>"La valeur d’un joueur est son nombre de points au classement mondial BWF. Elle est mise à jour chaque mardi."],
+ ["valeur_equipe","Valeur de l’équipe",()=>"La valeur de votre équipe est la somme des valeurs de vos joueurs, plus le budget qui vous reste. Le but est de la faire grimper."],
+ ["partage","Joueurs partagés entre équipes",()=>"Plusieurs équipes peuvent avoir les mêmes joueurs."],
+ ["avant_saison","Avant le début de la saison",()=>`Avant le début de la saison (${fd(S.set.season_start)}), votre équipe est libre : vous achetez et revendez sans taxe. Sa valeur reste fixée à ${f(S.set.budget||500000)} jusqu’au coup d’envoi : si vos joueurs montent ou baissent, c’est votre budget restant qui s’ajuste, pour que tout le monde parte du même point. Si vous dépassez le budget, revendez un joueur. L’équipe est verrouillée au premier mardi de validation, dès qu’elle est complète et dans le budget.`],
+ ["transferts","Transferts et taxes",()=>`Une fois verrouillée, vous la modifiez par des ordres de transfert (un joueur vendu contre un joueur de la même discipline), passés quand vous voulez et validés le mardi au prix du jour. Au maximum ${steps().length} transferts par mardi, avec une taxe progressive sur le prix de vente du joueur cédé : ${stepsTxt()}. Les ordres sont traités dans l’ordre où vous les avez passés, et un ordre refusé ne compte pas.`],
+ ["general","Classement général",()=>"Classement général : toutes les équipes complètes, à la valeur totale. On peut s’inscrire en cours de saison. Touchez une équipe pour voir ses joueurs."],
+ ["semaine","Classement de la semaine",()=>"Classement de la semaine : après chaque mise à jour du mardi, les joueurs et les ligues qui ont le plus progressé en points."],
+ ["interligues","Classement des ligues",()=>"Classement des ligues : les ligues classées par valeur moyenne de leurs équipes."],
+ ["ligues","Ligues entre amis",()=>"Ligues entre amis : chacun peut créer une ligue et faire partie de 3 au maximum, jusqu’à 300 membres par ligue. On la rejoint avec son code ou sur invitation. Le créateur la lance quand tout le monde est prêt, et on peut encore la rejoindre ensuite. Le classement de la ligue se fait à la valeur des équipes ; la progression de chacun depuis son arrivée est indiquée en mention."],
+ ["fin","Fin de la saison",()=>"La saison se termine aux finales du World Tour."]];
+const fdl=d=>new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+const noteList=n=>h("ul",{style:"margin:6px 0 0;padding-left:20px"},...String(n||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>h("li",{},x)));
+const recentChange=()=>S.set.rules_updated_at&&(Date.now()-new Date(S.set.rules_updated_at))<14*864e5;
+function vReg(){const chg=new Set(recentChange()?(S.set.rules_changed||[]):[]);
+ return h("div",{},S.set.rules_note?h("div",{class:"card info"},h("b",{},"📣 Dernière modification"+(S.set.rules_updated_at?" ("+fdl(S.set.rules_updated_at)+")":"")+" :"),noteList(S.set.rules_note),chg.size?h("p",{class:"mut",style:"margin:8px 0 0"},"Les passages concernés sont surlignés ci-dessous."):""):"",
+  h("div",{class:"card rules"},h("h2",{},"Les règles en bref"),h("ul",{},...RULES.map(([k,,c])=>h("li",{class:chg.has(k)?"chg":""},chg.has(k)?h("span",{class:"newb"},"Nouveau"):"",c())))))}
+
+// ---------- contact ----------
+function vContact(){let cat,msg;const CATS=[["Suggestion","💡 Une idée, une suggestion"],["Bug","🐞 Un bug, quelque chose qui ne marche pas"],["Question","❓ Une question"],["Autre","✉️ Autre chose"]];
+ return h("div",{},h("div",{class:"card"},h("h2",{style:"margin-top:0"},"Écrivez-nous"),
+   h("p",{},"Une idée, un bug, une question ? Le jeu est en test et se construit avec vous : chaque message est lu, et beaucoup d’améliorations viennent de vos retours."),
+   h("p",{class:"bx",style:"margin:0 0 12px"},"🙏 ",h("b",{},"Des commentaires constructifs, s’il vous plaît !")," Dites-nous ce qui ne va pas, mais aussi pourquoi, et si possible ce que vous proposeriez à la place. Pour un bug : ce que vous faisiez, ce qui s’est passé, et sur quel appareil (téléphone, ordinateur)."),
+   h("label",{},"Votre message concerne :",cat=h("select",{style:"display:block;width:100%;margin:4px 0 12px"},...CATS.map(([v,l])=>h("option",{value:v},l)))),
+   h("label",{},"Votre message :",msg=h("textarea",{rows:"7",maxlength:"3000",style:"width:100%;margin-top:4px",placeholder:"Bonjour, ..."})),
+   h("p",{class:"mut",style:"font-size:13px"},"Nous vous répondrons à votre adresse ",h("b",{},S.user.email),"."),
+   btn("Envoyer le message",async()=>{await rpc("send_contact_message",{p_category:cat.value,p_message:msg.value});msg.value="";S.ok="Merci ! Votre message est bien parti. Nous vous répondrons par e-mail."},{pri:1})))}
+
+// ---------- administration ----------
+function vAdmin(){let sd,tx,mx,wk,dsel,ta;const fixes=Object.values(S.P).filter(p=>p.missing);
+ const owners=id=>S.ros.filter(r=>r.player_id===id).map(r=>tn(r.user_id)).join(", ");
+ let rn,rch;const rd=S.set.rules_updated_at?new Date(S.set.rules_updated_at).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}):"";
+ const rulesCard=h("div",{},h("h2",{},"Règles du jeu"),h("div",{class:"card"},
+   h("p",{class:"mut"},"Quand vous changez une règle, prévenez les joueurs : à leur prochaine visite, une fenêtre leur résume ce qui change et les invite à relire les règles (jusqu’à ce qu’ils les aient ouvertes). Les nouveaux inscrits ont toujours une fenêtre de bienvenue qui les y invite."),
+   S.set.rules_note?h("div",{},h("b",{},"Dernière annonce"+(rd?" ("+rd+")":"")+" :"),noteList(S.set.rules_note)):"",
+   h("label",{},"Ce qui change (un changement par ligne : chaque ligne devient une puce) :",rn=h("textarea",{rows:"4",style:"width:100%;margin-top:4px",placeholder:"Exemple : Le 3e transfert de la semaine est maintenant taxé à 15 %."})),
+   h("p",{style:"margin:10px 0 4px;font-weight:700"},"Passages des règles concernés (surlignés « Nouveau » pendant 14 jours) :"),
+   rch=h("div",{style:"display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 12px"},...RULES.map(([k,l])=>h("label",{style:"display:flex;gap:8px;align-items:center;min-height:36px"},h("input",{type:"checkbox",value:k}),l))),
+   btn("Prévenir les joueurs de cette modification",async()=>{if(!confirm("Tous les joueurs verront cette annonce à leur prochaine visite. Continuer ?"))return;
+    await rpc("admin_announce_rules",{p_note:rn.value,p_changed:[...rch.querySelectorAll("input:checked")].map(i=>i.value)});S.ok="Annonce enregistrée : les joueurs la verront à leur prochaine visite."},{pri:1})));
+ return h("div",{},h("h2",{},"Saison"),h("div",{class:"card"},
+   h("p",{},"Début de saison : ",sd=h("input",{type:"date",value:S.set.season_start})),
+   h("p",{},h("label",{},"Taxes successives sur les transferts d’un mardi (%) : ",tx=h("input",{type:"text",value:steps().map(t=>+(t*100).toFixed(2)).join(", "),style:"width:200px"})),
+    h("br"),h("span",{class:"mut"},"Une valeur par transfert, dans l’ordre : leur nombre fixe le maximum de transferts par mardi.")),
+   h("p",{class:"mut"},`Budget de départ : ${f(S.set.budget)} (fixe pendant le test).`),
+   btn("Enregistrer les réglages",async()=>{const v=tx.value.split(/[;,\s]+/).filter(Boolean).map(x=>+x.replace(",",".")/100);
+    if(!v.length||v.some(x=>!isFinite(x)))throw new Error("Taxes : indiquez des nombres séparés par des virgules, par exemple 0, 5, 10, 20, 50");
+    await rpc("admin_update_settings",{p_season_start:sd.value,p_tax_steps:v});S.ok="Réglages enregistrés."},{pri:1})),
+  rulesCard,h("h2",{},"Chaque mardi — 1. Mise à jour du classement"),h("div",{class:"card"},
+   h("p",{class:"mut"},...D.map(d=>{const ps=Object.values(S.P).filter(p=>p.disc===d),w=ps.reduce((m,p)=>p.week&&p.week>m?p.week:m,"");return h("div",{},`${DN[d]} : ${ps.length} joueurs${w?" · semaine du "+new Date(w+"T12:00").toLocaleDateString("fr-FR"):""}`)})),
+   h("p",{},"Semaine (lundi) : ",wk=h("input",{type:"date",value:(()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)})()})),
+   h("p",{},dsel=h("select",{},...D.map(d=>h("option",{value:d},DN[d])))),ta=h("textarea",{placeholder:"Collez ici le classement brut de la BWF (100 lignes)…"}),
+   h("p",{},btn("Charger cette discipline",async()=>{const d=dsel.value,pl=parseBWF(ta.value,d);const r=await rpc("admin_update_points",{p_week:wk.value,p_players:pl});
+    S.ok=`✅ ${DN[d]} : ${r.loaded} joueurs chargés`+(r.missing_owned?`, ${r.missing_owned} joueur(s) acheté(s) sorti(s) du top 100 : saisissez leurs points ci-dessous.`:".");ta.value=""},{pri:1}))),
+  fixes.length?h("div",{class:"warn"},h("b",{},"⚠️ Joueurs achetés sortis du top 100"),h("p",{},"Saisissez leurs points actuels (sur le site de la BWF, ou 0 s’ils ne sont plus classés). La validation des ordres est bloquée en attendant."),
+   ...fixes.map(p=>{let inp;return h("p",{},h("b",{},p.name)," ",h("span",{class:"mut"},`(derniers points : ${f(p.points)} · équipes : ${owners(p.id)})`)," ",inp=h("input",{type:"number",min:"0",placeholder:"points",style:"width:110px"}),
+    btn("Enregistrer",async()=>{if(inp.value===""||+inp.value<0)throw new Error("Saisissez un nombre de points valide (0 si non classé).");await rpc("admin_set_player_points",{p_player:p.id,p_points:+inp.value})},{cls:"ic"}))})):"",
+  h("h2",{},"Chaque mardi — 2. Validation des ordres"),h("div",{class:"card"},
+   h("p",{class:"mut"},`À lancer après avoir chargé les 5 disciplines. Les ordres en attente sont traités dans l’ordre d’arrivée. À partir du début de saison (${new Date(S.set.season_start+"T12:00").toLocaleDateString("fr-FR")}), les équipes complètes encore libres sont ensuite verrouillées.`),
+   (()=>{const cb=h("input",{type:"checkbox",checked:"",style:"width:20px;height:20px;min-height:0"});return [h("p",{},h("label",{style:"display:flex;gap:10px;align-items:center"},cb,"Envoyer ensuite le récap de la semaine par e-mail aux joueurs")),
+    btn("Valider les ordres en attente",async()=>{const r=await rpc("admin_validate_orders",{p_send_recap:cb.checked});S.ok=`✅ ${r.validated} ordre(s) validé(s), ${r.refused} refusé(s), ${r.locked} équipe(s) verrouillée(s).`+(r.recaps?` Récap envoyé à ${r.recaps} joueur(s).`:r.recap_already_sent?" Le récap de cette semaine avait déjà été envoyé.":"")},{pri:1,off:fixes.length>0})]})()),
+  h("h2",{},"E-mails (Brevo)"),vMail(),
+  h("h2",{},"Inscrits"),h("div",{class:"card"},btn(S.users?"Actualiser la liste":"Afficher la liste",async()=>{S.users=await rpc("admin_users")}),
+   S.users?h("div",{class:"sc"},h("p",{class:"mut"},S.users.length+" compte(s)"),h("table",{},h("tr",{},h("th",{},"Pseudonyme"),h("th",{},"Nom (crédits)"),h("th",{},"E-mail"),h("th",{class:"n"},"Joueurs"),h("th",{},"Statut"),h("th",{class:"n"},"Ligues"),h("th",{},"Inscrit le"),h("th",{})),
+    ...S.users.map(u=>h("tr",{},h("td",{},u.team_name,u.is_admin?" ⭐":""),h("td",{},u.first_name?u.first_name+" "+u.last_name:h("span",{class:"mut"},"—")),h("td",{},u.email,u.confirmed?"":h("span",{class:"bad"}," (non confirmé)")),h("td",{class:"n"},u.players+"/10"),h("td",{},u.locked?"🔒 verrouillée":"🔓 libre"),h("td",{class:"n"},String(u.leagues)),h("td",{},fdt(u.created_at)),
+     h("td",{},u.id===uid()?"":btn("Supprimer",async()=>{if(!ask(`Supprimer définitivement le compte « ${u.team_name} » (${u.email}) ?\n\nSon équipe, ses ordres et la ligue qu’il a créée seront effacés.`))return;
+      const n=await rpc("admin_delete_user",{p_user:u.id});S.users=await rpc("admin_users");S.ok=`Le compte « ${n} » a été supprimé.`},{cls:"ic danger"})))))):""),
+  h("h2",{},"Sauvegarde"),h("div",{class:"card"},h("p",{class:"mut"},"Télécharge toutes les données du jeu (à faire chaque semaine)."),
+   btn("Exporter en JSON",async()=>{const o={};for(const t of["settings","profiles","private_profiles","players","points_history","rosters","orders","leagues","league_members","invitations"]){const{data,error}=await sb.from(t).select("*").range(0,9999);if(error)throw error;o[t]=data}
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:"application/json"}));a.download="fantasy-badminton-"+new Date().toISOString().slice(0,10)+".json";a.click()})))}
+
+function vMail(){const m=S.mail;if(!m)return h("div",{class:"card"},h("p",{class:"mut"},"Chargement…"));let se,sn,su;
+ const yes=(ok,a,b)=>h("div",{},ok?"✅ ":"❌ ",ok?a:h("span",{class:"bad"},b));
+ return h("div",{class:"card"},yes(m.has_net,"Envoi web activé (pg_net)","Envoi web indisponible : relancez le script 04 dans Supabase."),
+  yes(m.has_key,"Clé Brevo trouvée dans le coffre-fort","Clé Brevo absente : ajoutez-la dans Supabase (guide, étape Vault)."),
+  yes(!!m.sender_email,"Expéditeur : "+(m.sender_email||""),"Adresse d’expéditeur à renseigner ci-dessous."),
+  yes(m.has_cron,"Rappel automatique programmé : il partira le "+new Date(m.reminder_date+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})+(m.reminder_hour!=null?" à "+m.reminder_hour+" h":"")+(m.reminder_sent?" (déjà envoyé)":"")+" aux joueurs dont l’équipe est incomplète","Rappel automatique non programmé : relancez le script 07 dans Supabase."),
+  h("p",{},"Adresse d’expéditeur (validée dans Brevo) : ",se=h("input",{type:"email",value:m.sender_email||"",placeholder:"vous@exemple.fr",style:"width:240px"})),
+  h("p",{},"Nom d’expéditeur : ",sn=h("input",{value:m.sender_name||"Fantasy Badminton",style:"width:200px"})),
+  h("p",{},"Adresse du site (lien dans les e-mails) : ",su=h("input",{value:m.site_url||back(),style:"width:300px"})),
+  h("p",{},btn("Enregistrer",async()=>{await rpc("admin_update_mail",{p_sender_email:se.value,p_sender_name:sn.value,p_site_url:su.value});S.ok="Réglages des e-mails enregistrés."},{pri:1})," ",
+   btn("Envoyer le rappel maintenant",async()=>{if(!ask("Envoyer maintenant le rappel « Coup d’envoi » à tous les joueurs dont l’équipe est incomplète ?"))return;const n=await rpc("admin_send_reminders_now");S.ok=`Rappel envoyé à ${n} joueur(s).`},{off:!(m.has_key&&m.sender_email)})," ",
+   btn("M’envoyer un e-mail de test",async()=>{const e=await rpc("admin_send_test_email");S.ok=`E-mail de test envoyé à ${e}. Son résultat apparaît ci-dessous dans quelques secondes.`},{off:!(m.has_key&&m.sender_email)})),
+  h("p",{class:"mut",style:"margin-bottom:4px"},"Derniers envois :"),
+  S.mlog&&S.mlog.length?h("div",{class:"sc"},h("table",{},h("tr",{},h("th",{},"Date"),h("th",{},"Type"),h("th",{},"Destinataire"),h("th",{},"Résultat")),
+   ...S.mlog.map(l=>h("tr",{},h("td",{},fdt(l.created_at)),h("td",{},({invitation:"Invitation",test:"Test",recap:"Récap",rappel:"Rappel",contact:"Contact"})[l.kind]||l.kind),h("td",{},l.to_email||"—"),h("td",{style:"white-space:normal"},l.status))))):h("p",{class:"mut"},"Aucun envoi pour l’instant."),
+  h("h2",{},"Messages des joueurs"),S.cmsg&&S.cmsg.length?h("div",{},...S.cmsg.map(m=>h("div",{class:"card"},h("div",{class:"mut",style:"font-size:13px"},fdt(m.created_at)+" · "+(m.team_name||"?")+" · ",h("a",{href:"mailto:"+m.email},m.email)," · ",h("b",{},m.category)),h("p",{style:"margin:6px 0 0;white-space:pre-wrap"},m.message)))):h("p",{class:"mut"},"Aucun message pour l’instant. Les messages arrivent aussi par e-mail à l’adresse d’expéditeur ; répondez simplement à l’e-mail pour répondre au joueur."))}
+// ---------- affichage ----------
+// ---------- accueil ----------
+const ISO={"France":"fr","Chine":"cn","Corée du Sud":"kr","Japon":"jp","Thaïlande":"th","Inde":"in","Malaisie":"my","Indonésie":"id","Danemark":"dk","Taipei chinois":"tw","Hong Kong":"hk","Singapour":"sg","Canada":"ca","Irlande":"ie","Belgique":"be","Israël":"il","Croatie":"hr","Brésil":"br","Finlande":"fi","Angleterre":"gb-eng","Écosse":"gb-sct","Pays de Galles":"gb-wls","Wales":"gb-wls","États-Unis":"us","Vietnam":"vn","Azerbaïdjan":"az","Sri Lanka":"lk","Italie":"it","Guatemala":"gt","Pologne":"pl","Allemagne":"de","Salvador":"sv","Turquie":"tr","Bulgarie":"bg","Ukraine":"ua","Tchéquie":"cz","Pérou":"pe","Hongrie":"hu","Émirats arabes unis":"ae","Australie":"au","Afrique du Sud":"za","Pays-Bas":"nl","Espagne":"es","Suisse":"ch","Philippines":"ph","Macao":"mo","Suède":"se","Algérie":"dz","Serbie":"rs","Norway":"no","Estonia":"ee","Austria":"at","Mexico":"mx","New Zealand":"nz","Egypt":"eg","Nigeria":"ng","Uganda":"ug","Mauritius":"mu","Nepal":"np","Pakistan":"pk","Kazakhstan":"kz","Portugal":"pt","Slovakia":"sk","Slovenia":"si","Lithuania":"lt","Latvia":"lv","Iceland":"is","Greece":"gr","Cyprus":"cy","Armenia":"am","Moldova":"md","Jordan":"jo","Mongolia":"mn","Myanmar":"mm","Bangladesh":"bd","Maldives":"mv","Ghana":"gh","Kenya":"ke","Zambia":"zm","Jamaica":"jm","Cuba":"cu","Argentina":"ar","Chile":"cl","Colombia":"co","Ecuador":"ec","Dominican Republic":"do","Puerto Rico":"pr","Barbados":"bb","Suriname":"sr","Uzbekistan":"uz","Kyrgyzstan":"kg","Bahrain":"bh","Qatar":"qa","Saudi Arabia":"sa","Kuwait":"kw","Iran":"ir","Iraq":"iq","Lebanon":"lb","Syria":"sy","Morocco":"ma","Tunisia":"tn","Luxembourg":"lu","Malta":"mt","Faroe Islands":"fo","Greenland":"gl","Romania":"ro","Bosnia and Herzegovina":"ba","North Macedonia":"mk","Montenegro":"me","Albania":"al","Georgia":"ge","Belarus":"by","Russia":"ru"};
+const flag=c=>{const k=ISO[c];return k?h("img",{class:"flag",src:"https://cdn.jsdelivr.net/npm/flag-icons@7.9.0/flags/4x3/"+k+".svg",alt:c,title:c,loading:"lazy",onerror:e=>e.target.remove()}):""};
+const ordn=n=>n===1?"1er":n+"e";
+const sgn=n=>(n>0?"+":n<0?"−":"")+f(Math.abs(n));
+const gcls=n=>n>0?"gain":n<0?"loss":"mut";
+const mvEl=(n,cls)=>n==null?"":h("span",{class:(cls||"mv")+" "+(n>0?"up":n<0?"dn":"eq")+(cls?" "+(n>0?"gain":n<0?"loss":"mut"):"")},n>0?"▲ "+n+(cls?"":n>1?" places":" place"):n<0?"▼ "+(-n)+(cls?"":-n>1?" places":" place"):"=");
+const go=(t,x)=>()=>{S.intro=false;document.body.classList.remove("onhome");S.tab=t;S.msg="";S.ok="";Object.assign(S,x||{});render();window.scrollTo(0,0)};
+const goLink=(l,t,x)=>h("a",{href:"#",class:"hgo",onclick:e=>{e.preventDefault();go(t,x)()}},l+" →");
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function nextTue(){const d=new Date();d.setHours(12,0,0,0);const st=S.set&&S.set.season_start?new Date(S.set.season_start+"T12:00:00"):null;let x=new Date(d);if(st&&st>x)x=new Date(st);while(x.getDay()!==2)x.setDate(x.getDate()+1);return x}
+const daysTo=x=>{const d=new Date();d.setHours(12,0,0,0);return Math.round((x-d)/864e5)};
+const before=()=>S.set&&S.set.season_start&&daysTo(new Date(S.set.season_start+"T12:00:00"))>0;
+const pgain=p=>p&&p.prev_points!=null?p.points-p.prev_points:null;
+function prevRanks(){const r=S.thp.filter(x=>x.complete).sort((a,b)=>b.value-a.value),m={};r.forEach((x,i)=>m[x.user_id]=i+1);return m}
+const thv=()=>Object.fromEntries(S.thp.map(x=>[x.user_id,+x.value]));
+function chart(pts){if(pts.length<2)return "";const W=300,H=86,vs=pts.map(p=>+p.value),lo=Math.min(...vs),hi=Math.max(...vs),rg=hi-lo||1;
+ const P2=pts.map((p,i)=>({x:Math.round(10+i*(W-20)/(pts.length-1)),y:Math.round(58-(+p.value-lo)/rg*48)}));
+ const line="M"+P2.map(p=>p.x+" "+p.y).join(" L"),lab=d=>new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"}).replace(".","");
+ const w=h("div");w.innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Valeur de l’équipe sur les ${pts.length} dernières mises à jour : de ${f(vs[0])} à ${f(vs[vs.length-1])}">
+ <path d="${line} L${P2[P2.length-1].x} 62 L${P2[0].x} 62 Z" fill="#fff" fill-opacity=".35"/><path d="${line}" fill="none" stroke="#0e2a4f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+ ${P2.map((p,i)=>{const last=i===P2.length-1,anc=i===0?"start":last?"end":"middle",tx=i===0?2:last?W-2:p.x;return `<circle cx="${p.x}" cy="${p.y}" r="${last?5:3}" fill="${last?"#0e2a4f":"#fff"}" stroke="#0e2a4f" stroke-width="2"/><text x="${tx}" y="${H-4}" text-anchor="${anc}" font-size="10" font-weight="700" fill="#0e2a4f" font-family="Inter,sans-serif">${lab(pts[i].week)}</text>`}).join("")}</svg>`;return w.firstChild}
+function cTodo(){const it=[],m=mine().length,inv=myInvs(),po=S.ord.filter(o=>o.status==="pending");
+ const gone=mine().map(r=>P(r.player_id)).filter(p=>p&&p.missing);
+ if(gone.length)it.push(h("div",{class:"bx",style:"background:#fff4da;color:#5a3d00"},h("div",{class:"kick"},"Joueur sorti du top 100"),h("p",{style:"margin:4px 0 8px"},gone.map(p=>p.name).join(", ")+(gone.length>1?" ne sont plus classés : ils ne rapportent plus de points.":" n’est plus classé : il ne rapporte plus de points.")+" Pensez à le"+(gone.length>1?"s":"")+" remplacer."),goLink("Voir mon équipe","eq")));
+ if(S.me.cash<0)it.push(h("div",{class:"bx",style:"background:#fdecea;color:#7a1d12"},h("div",{class:"kick"},"Budget dépassé"),h("p",{style:"margin:4px 0 8px"},"Vos joueurs ont pris de la valeur : vous dépassez le budget de ",h("b",{},f(-S.me.cash)+" pts"),". Revendez un joueur pour revenir dans le budget avant le coup d’envoi."),goLink("Voir mon équipe","eq")));
+ if(m<10)it.push(h("div",{class:"bx"},h("div",{class:"kick"},"Votre équipe"),h("p",{style:"margin:4px 0 8px"},m?`Il vous manque ${10-m} joueur${10-m>1?"s":""} (${m}/10).`:"Votre équipe est vide : choisissez vos 10 joueurs."),btn("Compléter mon équipe",async()=>{go("mar")()},{pri:1})));
+ for(const i of inv){const l=S.lg.find(x=>x.id===i.league_id);if(!l)continue;const n=S.lm.filter(x=>x.league_id===l.id).length;
+  it.push(h("div",{class:"bx"},h("div",{class:"kick"},"Invitation"),h("p",{style:"margin:4px 0 8px"},h("b",{},tn(l.owner_id))," vous invite dans la ligue ",h("b",{},"« "+l.name+" »")," ("+n+" membre"+(n>1?"s":"")+")."),
+   h("div",{style:"display:flex;gap:8px;flex-wrap:wrap"},btn("Rejoindre",async()=>{await rpc("answer_invitation",{p_inv:i.id,p_accept:true});S.ok=`Vous avez rejoint « ${l.name} ».`},{pri:1}),btn("Refuser",()=>rpc("answer_invitation",{p_inv:i.id,p_accept:false})))))}
+ if(po.length)it.push(h("div",{class:"bx ol"},h("div",{class:"kick"},"Transferts"),h("p",{style:"margin:4px 0 6px"},h("b",{},po.length+" ordre"+(po.length>1?"s":"")+" en attente"),` : validé${po.length>1?"s":""} mardi au prix du jour.`),goLink("Voir mes ordres","mar")));
+ if(!it.length)return null;
+ const t=nextTue(),dd=daysTo(t);
+ return h("section",{class:"hc"},h("div",{class:"hh",style:"background:#0e2a4f;color:#fff"},h("div",{class:"kick"},"À faire"),h("div",{style:"font:400 26px/1.1 var(--disp);margin-top:2px"},it.length+" chose"+(it.length>1?"s":"")+" "+(before()?"avant le coup d’envoi":"avant mardi"))),h("div",{class:"hb"},...it,
+  h("p",{class:"mut",style:"margin:0;font-size:13px"},before()?`Coup d’envoi ${dd<=1?"demain":"dans "+dd+" jours"}, le ${fd(S.set.season_start)}.`:`Prochaine mise à jour ${dd===0?"aujourd’hui":dd===1?"demain":"dans "+dd+" jours"} (${t.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}).`)))}
+function cWeek(){const my=S.wr.find(r=>r.user_id===uid()),m=mine().map(r=>({r,p:P(r.player_id)})).filter(x=>x.p),hasG=m.some(x=>pgain(x.p)!=null);
+ m.sort((a,b)=>hasG?(pgain(b.p)??-1e12)-(pgain(a.p)??-1e12):b.p.points-a.p.points);
+ const up=m.filter(x=>pgain(x.p)>0).length,mx=Math.max(1,...m.map(x=>Math.abs(pgain(x.p)||0)));
+ let head;
+ if(before()){const dd=daysTo(new Date(S.set.season_start+"T12:00:00"));head=[h("div",{class:"kick"},"Coup d’envoi"),h("div",{class:"big"},dd<=1?"Demain":"J−"+dd),h("div",{style:"font-weight:600"},`le ${fd(S.set.season_start)} · votre équipe : ${m.length}/10`)]}
+ else if(!my){head=[h("div",{class:"kick"},"Ma semaine"),h("div",{class:"big"},f(valOf(uid())),h("span",{style:"font-size:16px"}," pts")),h("div",{style:"font-weight:600"},"Premiers résultats de la semaine après la prochaine mise à jour du mardi.")]}
+ else head=[h("div",{class:"kick"},h("span",{},"Ma semaine"),hasG?h("span",{},up+" joueur"+(up>1?"s":"")+" en hausse"):""),h("div",{class:"big"},sgn(+my.gain),h("span",{style:"font-size:16px"}," pts")),
+  S.th.length>=2?h("div",{class:"kick",style:"margin-top:8px"},"Valeur de l’équipe · "+S.th.length+" dernières semaines"):"",chart(S.th)];
+ const rows=m.map((x,i)=>{const g=pgain(x.p),c=g==null?"mut":gcls(g),w=g?Math.max(3,Math.round(Math.abs(g)/mx*36)):3;
+  return h("div",{class:"hr d-"+x.p.disc,style:hasG&&m.length>2&&(i===0&&g>0)?"background:var(--hl)":""},h("span",{class:"dg"},x.p.disc),flag(x.p.country),h("span",{class:"nm"},x.p.name),
+   hasG?h("span",{"aria-hidden":"true",style:"width:40px;flex:none;height:6px;border-radius:3px;background:var(--pale);display:flex;justify-content:"+(g<0?"flex-end":"flex-start")},h("span",{style:`width:${w}px;height:6px;border-radius:3px;background:var(--${g<0?"loss":g>0?"gain":"line"})`})):"",
+   h("span",{class:"v "+c,style:"width:62px;text-align:right"},g==null?f(x.p.points):g?sgn(g):"0"))});
+ return h("section",{class:"hc"},h("div",{class:"hh sky"},...head),h("div",{class:"hb"},m.length?h("div",{},...rows):h("p",{class:"mut",style:"margin:0"},"Aucun joueur pour l’instant."),goLink("Voir mon équipe","eq")))}
+function cRank(){const R=S.rank,me=R.findIndex(r=>r.user_id===uid());
+ if(!R.length)return null;
+ const pr=prevRanks(),mvOf=(u,k)=>pr[u]?pr[u]-(k+1):null,row=(r,k)=>h("div",{class:"hr"+(r.user_id===uid()?" me":"")},h("span",{class:"rk"},k<3?["🥇","🥈","🥉"][k]:String(k+1)),h("span",{class:"nm"},r.team_name+(r.user_id===uid()?" (vous)":"")),h("span",{class:"v"},f(r.value)),mvEl(mvOf(r.user_id,k),"mvs"));
+ const idx=me<=4?[...Array(Math.min(5,R.length)).keys()]:[0,1,2,...[me-2,me-1,me,me+1,me+2].filter(k=>k<R.length)];
+ const gap=me>0?R[me-1].value-R[me].value:null;
+ return h("section",{class:"hc"},h("div",{class:"hh"},h("div",{class:"kick"},"Classement général"),
+   me>=0?h("div",{style:"display:flex;align-items:center;gap:14px"},h("div",{class:"big",style:"font-size:52px"},String(me+1),h("sup",{},me===0?"er":"e")),h("div",{style:"display:flex;flex-direction:column;gap:6px;align-items:flex-start"},h("span",{},"sur "+R.length+" équipe"+(R.length>1?"s":"")),mvEl(mvOf(uid(),me)))):
+   h("p",{style:"margin:6px 0 0;font-weight:600"},"Votre équipe apparaîtra ici dès qu’elle sera complète.")),
+  h("div",{class:"hb"},h("div",{},...idx.flatMap((k,j)=>[j>0&&k-idx[j-1]>1?h("div",{"aria-hidden":"true",class:"mut",style:"text-align:center;letter-spacing:4px;font-weight:800;line-height:1"},"···"):"",row(R[k],k)])),
+   me>0?h("div",{class:"bx"},"Encore ",h("b",{},f(gap+1)+" pts")," pour doubler ",h("b",{},R[me-1].team_name)," et passer "+ordn(me)+"."):me===0?h("div",{class:"bx"},"Vous êtes en tête du classement général. Bravo !"):"",
+   goLink("Voir tout le classement","cla",{ctab:"gen"})))}
+function cLeague(l,idx,tot){const mem=S.lm.filter(m=>m.league_id===l.id),started=l.status==="started",p0=thv();
+ const sc=mem.map(m=>{const v=valOf(m.user_id),st=+m.start_value||0,pv=p0[m.user_id];return{u:m.user_id,v,g:v-st,pv:started&&pv!=null?pv:null}}).sort((a,b)=>b.v-a.v);
+ const prev=sc.filter(x=>x.pv!=null).slice().sort((a,b)=>b.pv-a.pv),pm={};prev.forEach((x,i)=>pm[x.u]=i+1);
+ const me=sc.findIndex(x=>x.u===uid()),mv=k=>pm[sc[k].u]&&prev.length===sc.length?pm[sc[k].u]-(k+1):null;
+ const show=sc.length<=6?sc.map((x,k)=>k):[...new Set([0,1,2,me-1,me,me+1].filter(k=>k>=0&&k<sc.length))].sort((a,b)=>a-b);
+ const lr=S.lr.slice().sort((a,b)=>b.avg_value-a.avg_value),li=lr.findIndex(x=>x.league_id===l.id);
+ let imv=null;if(li>=0&&lr.every(x=>x.week_gain!=null)){const pv=lr.slice().sort((a,b)=>(b.avg_value-b.week_gain)-(a.avg_value-a.week_gain));imv=pv.findIndex(x=>x.league_id===l.id)-li}
+ return h("section",{class:"hc"},h("div",{class:"hh"},h("div",{class:"kick"},h("span",{},"Ma ligue"),tot>1?h("span",{},(idx+1)+" / "+tot):""),h("div",{style:"font-weight:800;font-size:17px"},l.name),
+   started&&me>=0?h("div",{style:"display:flex;align-items:center;gap:14px;margin-top:4px"},h("div",{class:"big",style:"font-size:52px"},String(me+1),h("sup",{},me===0?"er":"e")),h("div",{style:"display:flex;flex-direction:column;gap:6px;align-items:flex-start"},h("span",{},"sur "+sc.length+" membres"),mvEl(mv(me)))):
+   h("p",{style:"margin:6px 0 0;font-weight:600"},started?"":"La ligue n’est pas encore lancée : voici la valeur actuelle des équipes.")),
+  h("div",{class:"hb"},started&&me>0?h("div",{class:"bx"},"En tête : ",h("b",{},tn(sc[0].u)),". Il vous reste ",h("b",{},f(sc[0].v-sc[me].v+1)+" pts")," à reprendre pour lui passer devant."):started&&me===0?h("div",{class:"bx"},"Vous menez la ligue !"):"",
+   h("div",{},h("div",{class:"hr mut",style:"min-height:0;font-size:10px;font-weight:800;letter-spacing:.08em;padding-bottom:0"},h("span",{class:"rk"},"#"),h("span",{class:"nm"},"ÉQUIPE"),h("span",{},"VALEUR"),started?h("span",{style:"width:70px;text-align:right"},"PROGR."):""),
+    ...show.map(k=>{const x=sc[k];return h("div",{class:"hr"+(x.u===uid()?" me":"")},h("span",{class:"rk"},String(k+1)),h("span",{class:"nm"},tn(x.u)+(x.u===uid()?" (vous)":"")),h("span",{class:"v"},f(x.v)),started?h("span",{class:"v "+gcls(x.g),style:"width:70px;text-align:right;font-size:13px"},sgn(x.g)):"")})),
+   li>=0?h("div",{class:"bx",style:"background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px"},h("span",{style:"flex:1"},"Au classement interligues"),h("b",{style:"font:400 22px/1 var(--disp)"},ordn(li+1)),h("span",{style:"font-size:12px;text-align:right"},"sur "+lr.length,imv!=null&&imv!==0?h("br"):"",imv>0?h("b",{style:"color:#7fe0a5"},"▲ "+imv):imv<0?h("b",{style:"color:#ff9c8f"},"▼ "+(-imv)):"")):"",
+   goLink("Ouvrir la ligue","cla",{ctab:"L:"+l.id})))}
+function cTops(){const t=S.ttab,tabs=[["bwf","Joueurs BWF"],["man","Managers"],["lig","Ligues"]],own=new Set(mine().map(r=>r.player_id)),myL=new Set(myLeagues().map(l=>l.id));
+ let rows=[],sub="",empty="";
+ if(t==="bwf"){sub="Les joueurs et paires qui ont gagné le plus de points BWF à la dernière mise à jour. Surlignés : ceux de votre équipe.";
+  rows=Object.values(S.P).filter(p=>!p.missing&&pgain(p)>0).sort((a,b)=>pgain(b)-pgain(a)).slice(0,5).map(p=>({nm:p.name,info:[flag(p.country),DN[p.disc]],g:pgain(p),me:own.has(p.id)}));empty="Pas encore de progression : il faut deux mises à jour des points BWF."}
+ else if(t==="man"){sub="Les équipes qui ont le plus progressé cette semaine.";rows=S.wr.slice().sort((a,b)=>b.gain-a.gain).slice(0,5).map(r=>{const k=S.rank.findIndex(x=>x.user_id===r.user_id);return{nm:r.team_name+(r.user_id===uid()?" (vous)":""),info:k>=0?ordn(k+1)+" au général":"",g:+r.gain,me:r.user_id===uid()}});empty="Le classement de la semaine apparaîtra après la deuxième mise à jour du mardi."}
+ else{sub="Les ligues dont les équipes ont le plus progressé en moyenne cette semaine.";rows=S.lr.filter(x=>x.week_gain!=null).sort((a,b)=>b.week_gain-a.week_gain).slice(0,5).map(x=>({nm:x.name,info:x.members+" membres"+(myL.has(x.league_id)?" · votre ligue":""),g:+x.week_gain,me:myL.has(x.league_id)}));empty="Pas encore de progression de ligue cette semaine."}
+ const ini=n=>n.includes(" / ")?n.split(" / ").map(x=>x.trim()[0]).join(""):n.replace(/\(vous\)/,"").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+ return h("section",{class:"hc"},h("div",{class:"hh sky"},h("div",{class:"kick"},"Les tops de la semaine"),h("div",{style:"font:400 24px/1.1 var(--disp);margin:2px 0 10px"},"Qui a le plus progressé ?"),
+   h("div",{class:"seg",role:"tablist"},...tabs.map(([k,l])=>h("button",{class:t===k?"on":"",role:"tab","aria-selected":String(t===k),onclick:()=>{S.ttab=k;render()}},l)))),
+  h("div",{class:"hb"},h("p",{class:"mut",style:"margin:0;font-size:13px"},sub),
+   rows.length?h("div",{},...rows.map((r,k)=>h("div",{class:"hr"+(r.me?" me":""),style:"min-height:52px"},h("span",{class:"rk"},k<3?["🥇","🥈","🥉"][k]:String(k+1)),h("span",{class:"av","aria-hidden":"true"},ini(r.nm)),
+    h("span",{class:"nm"},h("span",{style:"display:block;font-weight:700"},r.nm),h("span",{class:"mut",style:"display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500"},r.info)),h("span",{class:"v "+gcls(r.g)},sgn(r.g))))):h("p",{class:"mut",style:"margin:0"},empty),
+   goLink("Voir le classement de la semaine","cla",{ctab:"sem"})))}
+function vIntro(){const ml=myLeagues();
+ const cards=[cTodo(),cWeek(),cRank(),...ml.map((l,i)=>cLeague(l,i,ml.length)),cTops()].filter(Boolean),n=cards.length;
+ S.hidx=Math.min(S.hidx||0,n-1);
+ cards[n-1].querySelector(".hb").append(h("button",{class:"pri",style:"align-self:center;margin-top:8px;padding:12px 22px;font-size:15px",onclick:closeIntro},"Accéder au site →"));
+ const home=h("div",{class:"home",role:"region","aria-label":"Résumé : faites glisser les cartes ("+n+")"},...cards);
+ const bars=h("div",{class:"iprog"},...cards.map((c,i)=>h("button",{class:i===S.hidx?"on":"","aria-label":"Carte "+(i+1)+" sur "+n,onclick:()=>homeTo(i,true)},h("i",{},h("b",{style:"width:"+(i<=S.hidx?100:0)+"%"})))));
+ const skip=h("button",{class:"iskip",onclick:closeIntro},"Passer ✕");
+ const al=h("button",{class:"harr l","aria-label":"Carte précédente",onclick:()=>homeTo(Math.max(0,S.hidx-1),true)},"‹");
+ const ar=h("button",{class:"harr r","aria-label":"Carte suivante",onclick:()=>S.hidx>=n-1?closeIntro():homeTo(S.hidx+1,true)},"›");
+ home.onscroll=()=>{const i=Math.round(home.scrollLeft/home.clientWidth);if(i!==S.hidx){S.hidx=i;paintBars()}};
+ return h("div",{class:"homew"},home,al,ar,h("div",{class:"itop"},bars,skip))}
+function paintBars(){const bs=document.querySelectorAll(".iprog button"),n=bs.length;
+ bs.forEach((b,k)=>{b.className=k===S.hidx?"on":"";b.querySelector("b").style.width=(k<=S.hidx?100:0)+"%"});
+ const l=document.querySelector(".harr.l"),r=document.querySelector(".harr.r");if(l)l.disabled=S.hidx<=0;
+ if(r){const last=S.hidx>=n-1;r.textContent=last?"✓":"›";r.setAttribute("aria-label",last?"Accéder au site":"Carte suivante")}}
+function homeTo(i,smooth){const e=document.querySelector(".home");if(!e)return;S.hidx=i;
+ const rm=smooth&&!matchMedia("(prefers-reduced-motion: reduce)").matches;e.scrollTo({left:i*e.clientWidth,behavior:rm?"smooth":"auto"});paintBars()}
+function closeIntro(){S.intro=false;document.body.classList.remove("onhome");render();window.scrollTo(0,0)}
+document.addEventListener("click",e=>{if(S.menu&&!e.target.closest(".hdr")){S.menu=false;render()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.menu){S.menu=false;render();const b=document.querySelector(".burger");b&&b.focus()}});
+window.addEventListener("resize",()=>{if(document.querySelector(".homew"))homeTo(S.hidx||0,false)});
+
+const rulesUnseen=()=>S.me&&("rules_seen" in S.me)&&("rules_version" in S.set)&&(S.me.rules_seen==null||S.me.rules_seen<(S.set.rules_version||0));
+const laterKey=()=>"fb-rules-later-"+(S.user&&S.user.id);
+const laterVal=()=>new Date().toDateString()+"|"+(S.set.rules_version||0)+"|"+(S.me.rules_seen==null?"n":S.me.rules_seen);
+const laterActive=()=>{try{return localStorage.getItem(laterKey())===laterVal()}catch(e){return false}};
+async function markRules(){if(!rulesUnseen())return;S.me.rules_seen=S.set.rules_version||0;try{await sb.rpc("mark_rules_seen")}catch(e){}}
+function vRulesModal(){const welcome=S.me.rules_seen==null,st=steps();
+ const later=()=>{S.rulesLater=true;try{localStorage.setItem(laterKey(),laterVal())}catch(e){}render()},go2=t=>()=>{S.rulesLater=true;S.tab=t;S.menu=false;if(t==="reg")markRules();render();window.scrollTo(0,0)};
+ const body=welcome?[h("h2",{id:"rmt"},"👋 Bienvenue, "+(S.me.team_name||"")+" !"),
+   h("p",{style:"margin:0"},"Vous voilà manager. Avant de composer votre équipe, voici l’essentiel :"),
+   h("ul",{},h("li",{},"💰 ",h("b",{},f(S.set.budget||500000)+" pts de budget")," pour ",h("b",{},"10 joueurs")," : 2 par discipline (SH, SD, DH, DD, DX)"),
+    h("li",{},"📈 La valeur de vos joueurs suit leurs ",h("b",{},"points au classement BWF"),", mis à jour chaque mardi"),
+    h("li",{},"🔄 Avant le coup d’envoi, vous changez votre équipe librement. Ensuite, jusqu’à ",h("b",{},st.length+" transferts par mardi"),", de plus en plus taxés"),
+    h("li",{},"🏆 Classement général, ligues entre amis, et palmarès de la semaine")),
+   h("p",{style:"margin:0"},"Les règles complètes prennent 2 minutes à lire, et vous éviteront des surprises."),
+   h("div",{class:"acts"},h("button",{class:"pri",onclick:go2("reg")},"📖 Lire les règles"),h("button",{onclick:go2("mar")},"Composer mon équipe"),h("button",{onclick:later},"Plus tard"))]
+  :[h("div",{class:"band"},"NOUVEAU"),h("h2",{id:"rmt"},"📣 Les règles ont changé"),
+   S.set.rules_updated_at?h("p",{class:"mut",style:"margin:0"},"Mise à jour du "+fdl(S.set.rules_updated_at)):"",
+   h("p",{style:"margin:10px 0 0;font-weight:700"},"Ce qui change :"),
+   h("ul",{},...String(S.set.rules_note||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>h("li",{},"• ",x))),
+   h("div",{class:"acts"},h("button",{class:"pri",onclick:go2("reg")},"Voir les règles mises à jour"),h("button",{onclick:later},"Plus tard"))];
+ const box=h("div",{class:"modal",role:"dialog","aria-modal":"true","aria-labelledby":"rmt",onkeydown:e=>{if(e.key==="Escape")later()}},h("div",{},...body));
+ setTimeout(()=>{const b=box.querySelector("button.pri");b&&b.focus()},0);return box}
+function msgs(){return h("div",{},S.msg?h("p",{class:"bad"},"⚠️ "+S.msg):"",S.ok?h("p",{class:"okm"},S.ok):"")}
+function render(){
+ if(!S.user){app.replaceChildren(S.join?h("div",{class:"card info"},"🏸 Vous avez reçu le code de ligue ",h("b",{},S.join),". Créez votre compte (ou connectez-vous) : vous pourrez ensuite rejoindre la ligue en un clic."):"",msgs(),S.pending?vPending():vAuth());return}
+ const out=h("button",{class:"ic",onclick:async()=>{await sb.auth.signOut();S={...S,intro:true,hidx:0,user:null,me:null,priv:null,pending:"",mail:null,mlog:null,tab:"eq",lid:null,msg:"",ok:"",users:null,mode:"in"};load(true)}},"Se déconnecter");
+ if(!S.me){app.replaceChildren(h("p",{class:"top mut"},"Connecté : "+S.user.email+" ",out),msgs(),h("p",{class:"bad"},"Votre profil est introuvable. Prévenez l’administrateur."));return}
+ if(S.recovery){app.replaceChildren(h("p",{class:"top mut"},"Connecté : "+S.user.email+" ",out),msgs(),vNewPassword());return}
+ if(S.join&&!S.joinShown){S.joinShown=true;S.tab="lig";S.lid=null}
+ if(S.join)S.intro=false;
+ const ni=myInvs().length,tabs=[["eq","Mon équipe"],["mar","Marché"],["cla","Classement"],["lig",h("span",{},"Ligues",ni?h("span",{class:"badge","aria-label":ni+" invitation(s)"},String(ni)):"")],["reg","Règles"],["con","Contact"]];if(S.me.is_admin)tabs.push(["adm","Admin"]);
+ const tsel=k=>()=>{S.tab=k;S.menu=false;S.msg="";S.ok="";S.q="";if(k==="lig")S.lid=null;render();window.scrollTo(0,0);if(k==="adm")load(true)};
+ const TN={eq:"Mon équipe",mar:"Marché",cla:"Classement",lig:"Ligues",reg:"Règles",con:"Contact",adm:"Admin"};
+ const replay=h("button",{role:"menuitem",onclick:()=>{S.menu=false;S.intro=true;S.hidx=0;render()}},"▶ Revoir le résumé");
+ const out2=h("button",{role:"menuitem",onclick:async()=>{S.menu=false;await sb.auth.signOut();S={...S,intro:true,hidx:0,user:null,me:null,priv:null,pending:"",mail:null,mlog:null,tab:"eq",lid:null,msg:"",ok:"",users:null,mode:"in"};load(true)}},"Se déconnecter");
+ const menu=S.menu?h("div",{class:"menu",id:"mainmenu",role:"menu","aria-label":"Menu"},h("div",{class:"who"},"Connecté : "+S.user.email),
+   ...tabs.map(([k,l])=>h("button",{class:S.tab===k?"on":"",role:"menuitem",...(S.tab===k?{"aria-current":"page"}:{}),onclick:tsel(k)},l)),h("hr"),replay,out2):"";
+ const burger=h("button",{class:"burger","aria-label":"Menu"+(ni?" ("+ni+" invitation"+(ni>1?"s":"")+")":""),"aria-expanded":String(!!S.menu),"aria-controls":"mainmenu",onclick:()=>{S.menu=!S.menu;render();if(S.menu){const b=document.querySelector(".menu button");b&&b.focus()}}},h("i"),h("i"),h("i"),ni?h("span",{class:"badge","aria-hidden":"true"},String(ni)):"");
+ const nav=h("div",{class:"hdr"},burger,h("span",{class:"cur"},TN[S.tab]||""),menu);
+ const bar=h("div",{class:"bar"},h("span",{},S.me.team_name,h("button",{class:"ic",title:"Changer de pseudonyme","aria-label":"Changer de pseudonyme",onclick:act(async()=>{const v=prompt("Nouveau pseudonyme",S.me.team_name);if(v&&v.trim()&&v.trim()!==S.me.team_name)await rpc("set_team_name",{p_name:v})})},"✏️")),
+  h("span",{class:"st"},h("small",{},"Budget restant"),h("b",{style:S.me.cash<0?"color:#ff9c8f":""},f(S.me.cash))),h("span",{class:"st"},h("small",{},"Valeur"),h("b",{},f(valOf(uid())))),h("span",{class:"st"},h("small",{},"Joueurs"),h("b",{},mine().length+"/10")),h("span",{class:"pill"},free()?"Équipe libre":"Équipe verrouillée"));
+ const view={eq:vEq,mar:vMar,cla:vCla,lig:vLigs,reg:vReg,con:vContact,adm:vAdmin}[S.tab]||vEq;
+  app.replaceChildren(h("header",{},nav,bar),msgs(),view());
+ document.body.classList.toggle("onhome",!!S.intro);
+ if(S.intro){app.append(vIntro());homeTo(S.hidx||0,false)}
+ else if(S.tab==="reg")markRules();
+ else if(rulesUnseen()&&!S.rulesLater&&!laterActive())app.append(vRulesModal())}
+(()=>{try{const c=new URLSearchParams(location.search).get("ligue");if(c){localStorage.setItem("fb-join",c.trim().toUpperCase());history.replaceState(null,"",location.pathname)}S.join=localStorage.getItem("fb-join")||""}catch(e){}})();
+try{if(/type=recovery/.test(location.hash))S.recovery=true}catch(e){}
+sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY")S.recovery=true;load(true)});
+setInterval(()=>{const a=document.activeElement;if(S.user&&!S.busy&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))load()},8000);
+load(true);
+</script></body></html>
